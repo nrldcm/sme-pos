@@ -4,7 +4,7 @@ A point of sale for small shops, restaurants and pharmacies in the Philippines. 
 
 **[Website](https://nrldcm.github.io/sme-pos/)** · **[User Guide](https://nrldcm.github.io/sme-pos/docs/guide/)** · **[Installation and Setup](https://nrldcm.github.io/sme-pos/docs/setup/)** · **[Download for Windows](https://github.com/nrldcm/sme-pos/releases/latest)**
 
-![The Sell screen of SmePos](img/sell.png)
+![The Sell screen of SmePos](img/web-sell.png)
 
 ## Contact us
 

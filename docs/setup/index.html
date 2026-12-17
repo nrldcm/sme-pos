@@ -54,8 +54,8 @@
 <tr>
 <th></th>
 <th>One computer</th>
-<th>Two to ten</th>
-<th>More than ten</th>
+<th>2 to 5 computers</th>
+<th>6 or more computers</th>
 </tr>
 </thead>
 <tbody>
@@ -72,10 +72,16 @@
 <td>4 GB memory, SSD</td>
 </tr>
 <tr>
-<td>Database</td>
+<td>Where the database runs</td>
 <td>on the same computer</td>
-<td>on one of them, or on its own</td>
-<td>on its own computer, 16 GB memory or more, SSD</td>
+<td>on one of the tills (it still sells)</td>
+<td>on its own computer, nobody sells on it</td>
+</tr>
+<tr>
+<td>Server computer</td>
+<td>shared with selling</td>
+<td>8 GB memory, SSD</td>
+<td>16 GB memory or more, SSD or NVMe</td>
 </tr>
 <tr>
 <td>Screen</td>
@@ -86,18 +92,24 @@
 <tr>
 <td>Network</td>
 <td>not needed</td>
-<td>cable and a router</td>
+<td>cable and a home router</td>
 <td>cable and a switch</td>
 </tr>
 <tr>
 <td>Power</td>
 <td>UPS recommended</td>
 <td>UPS for the database computer</td>
-<td>UPS for the database computer and the switch</td>
+<td>UPS for the server and the switch</td>
 </tr>
 </tbody>
 </table>
 <p>Internet is needed only for updates and for getting the license. Selling does not need it.</p>
+<p><strong>Which setup fits your store:</strong></p>
+<ul>
+<li><strong>One computer:</strong> everything is on that one PC. The smallest needs. MySQL and SmePos sit on the same machine. This is all a sari-sari store or a single counter needs.</li>
+<li><strong>2 to 5 computers:</strong> one of the tills also acts as the server. It can still sell. The other computers connect to it over a cable network. No separate server computer is needed.</li>
+<li><strong>6 or more computers (centralized):</strong> give the database its own computer that nobody sells on. It runs only MySQL. This keeps every till fast when the store is busy, and one till being turned off never affects the others. This is the setup for a supermarket or a store with many counters.</li>
+</ul>
 <h2 id="2-downloads">2. Downloads</h2>
 <table>
 <thead>
@@ -259,12 +271,12 @@
 </thead>
 <tbody>
 <tr>
-<td>up to 10</td>
-<td>The normal installation is enough</td>
+<td>up to 5</td>
+<td>The normal installation is enough. One till can double as the server</td>
 </tr>
 <tr>
-<td>10 to 50</td>
-<td>Database on its own computer with an SSD, 16 GB memory, cable network</td>
+<td>6 to 50</td>
+<td>Give the database its own computer (centralized): SSD, 16 GB memory, cable network, and nobody sells on it</td>
 </tr>
 <tr>
 <td>more than 50</td>
@@ -272,6 +284,7 @@
 </tr>
 </tbody>
 </table>
+<p>A till of SmePos has been tested with 200 computers selling at the same moment on one database, with no sale lost and still fast. Your real number is almost always far smaller.</p>
 <p>In <code>my.ini</code> of the database computer (usually <code>C:\ProgramData\MySQL\MySQL Server 8.4\my.ini</code>), then restart the MySQL service:</p>
 <pre><code>[mysqld]
 innodb_buffer_pool_size = 8G      # about half of the memory of a server that does nothing else
