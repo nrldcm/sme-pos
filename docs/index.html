@@ -26,7 +26,7 @@
   <button id="menu" type="button" aria-label="Open the menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 <div class="shell">
-  <aside id="side" class="side"><nav aria-label="Contents"><ul><li><a href="#1-first-setup">1. First setup</a></li><li><a href="#2-signing-in-and-locking-the-screen">2. Signing in and locking the screen</a></li><li><a href="#3-selling">3. Selling</a><ul><li><a href="#discounts">Discounts</a></li><li><a href="#business-invoice">Business invoice</a></li></ul></li><li><a href="#4-voids-and-returns">4. Voids and returns</a></li><li><a href="#5-shifts-and-end-of-day">5. Shifts and end of day</a></li><li><a href="#6-kitchen-and-held-orders">6. Kitchen and held orders</a></li><li><a href="#7-products-and-stock">7. Products and stock</a></li><li><a href="#8-customers-and-utang">8. Customers and utang</a></li><li><a href="#9-vouchers">9. Vouchers</a><ul><li><a href="#make-a-voucher">Make a voucher</a></li><li><a href="#see-how-it-is-used">See how it is used</a></li><li><a href="#use-a-voucher-at-the-till">Use a voucher at the till</a></li></ul></li><li><a href="#10-users-and-permissions">10. Users and permissions</a><ul><li><a href="#your-license">Your license</a></li></ul></li><li><a href="#11-settings">11. Settings</a></li><li><a href="#12-printers-and-cash-drawer">12. Printers and cash drawer</a></li><li><a href="#13-when-the-connection-is-lost">13. When the connection is lost</a></li><li><a href="#14-backup-and-restore">14. Backup and restore</a></li><li><a href="#15-updates">15. Updates</a></li><li><a href="#16-government-reports">16. Government reports</a></li><li><a href="#17-keyboard-shortcuts">17. Keyboard shortcuts</a></li><li><a href="#18-problems-and-answers">18. Problems and answers</a></li><li><a href="#19-if-smepos-shows-an-error-or-closes-by-itself">19. If SmePos shows an error or closes by itself</a></li></ul></nav></aside>
+  <aside id="side" class="side"><nav aria-label="Contents"><ul><li><a href="#1-first-setup">1. First setup</a></li><li><a href="#2-signing-in-and-locking-the-screen">2. Signing in and locking the screen</a></li><li><a href="#3-selling">3. Selling</a><ul><li><a href="#discounts">Discounts</a></li><li><a href="#business-invoice">Business invoice</a></li></ul></li><li><a href="#4-voids-and-returns">4. Voids and returns</a></li><li><a href="#5-shifts-and-end-of-day">5. Shifts and end of day</a></li><li><a href="#6-kitchen-and-held-orders">6. Kitchen and held orders</a></li><li><a href="#7-products-and-stock">7. Products and stock</a></li><li><a href="#8-customers-and-utang">8. Customers and utang</a></li><li><a href="#9-vouchers">9. Vouchers</a><ul><li><a href="#make-a-voucher">Make a voucher</a></li><li><a href="#see-how-it-is-used">See how it is used</a></li><li><a href="#use-a-voucher-at-the-till">Use a voucher at the till</a></li></ul></li><li><a href="#10-users-and-permissions">10. Users and permissions</a><ul><li><a href="#your-license">Your license</a></li></ul></li><li><a href="#11-settings">11. Settings</a></li><li><a href="#12-printers-and-cash-drawer">12. Printers and cash drawer</a></li><li><a href="#13-when-the-connection-is-lost">13. When the connection is lost</a><ul><li><a href="#many-computers">Many computers</a></li></ul></li><li><a href="#14-backup-and-restore">14. Backup and restore</a></li><li><a href="#15-updates">15. Updates</a></li><li><a href="#16-government-reports">16. Government reports</a></li><li><a href="#17-keyboard-shortcuts">17. Keyboard shortcuts</a></li><li><a href="#18-problems-and-answers">18. Problems and answers</a></li><li><a href="#19-if-smepos-shows-an-error-or-closes-by-itself">19. If SmePos shows an error or closes by itself</a></li></ul></nav></aside>
   <main id="main">
 <div class="tools"><input id="q" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off"><button id="print" type="button" class="btn ghost">Print or save as PDF</button></div><p id="none" hidden>Nothing found. Try another word.</p><article id="manual"><h1 id="smepos-user-manual">SmePos User Manual</h1>
 <p>For version 1.0.1</p>
@@ -370,6 +370,13 @@
 <li>Voids, returns, utang, held orders and supervisor approvals need the connection.</li>
 <li>Do the Z-reading after all offline sales are sent.</li>
 </ul>
+<h3 id="many-computers">Many computers</h3>
+<p>All computers use the same database, so stock, prices and customers are the same everywhere, and every computer has its own invoice numbers. For more than about 10 computers:</p>
+<ul>
+<li>Keep the database on its own PC that is always on, with a UPS, an SSD and at least 16 GB of memory. Do not sell on that PC.</li>
+<li>Connect the computers with a cable, not Wi-Fi.</li>
+<li>The setup allows 2,000 connections to MySQL by itself when you use the MySQL root account. If somebody else manages your server, ask them to set <code>max_connections</code> to about 10 for every computer.</li>
+</ul>
 <h2 id="14-backup-and-restore">14. Backup and restore</h2>
 <p>Only an administrator can do this, in <strong>Settings &gt; Backup</strong>.</p>
 <ul>
@@ -516,6 +523,14 @@
 <tr>
 <td>SmePos is not on the screen</td>
 <td>Look beside the clock and click its icon</td>
+</tr>
+<tr>
+<td>The power went out with items on the screen</td>
+<td>Open SmePos and sign in: the unpaid order comes back. If it was already paid, SmePos says so and shows the invoice number</td>
+</tr>
+<tr>
+<td>Two cashiers sell the last piece at the same time</td>
+<td>The first one who takes payment gets it. The other sees &quot;Insufficient stock&quot;. Stock only changes when an order is paid, never when an item is just on the screen</td>
 </tr>
 </tbody>
 </table>
