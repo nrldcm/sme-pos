@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="SmePos is a point of sale for small shops, restaurants and pharmacies in the Philippines. Works offline. Prints invoices and helps prepare BIR reports.">
+<title>SmePos user manual</title>
+<link rel="preload" href="../fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="docs">
+<div class="sheet">
+<header class="top">
+  <a class="brand" href="../index.html">SmePos</a>
+  <nav class="main" aria-label="Main">
+    <a href="../index.html#features">Features</a>
+    <a href="../index.html#plans">Plans</a>
+    <a href="../index.html#faq">Questions</a>
+    <a href="../docs/index.html" data-nav="docs">User manual</a>
+    <a href="../index.html#contact">Contact us</a>
+  </nav>
+  <a class="btn" href="https://github.com/nrldcm/sme-pos/releases/latest">Download</a>
+  <button id="menu" type="button" aria-label="Open the menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="shell">
+  <aside id="side" class="side"><nav aria-label="Contents"><ul><li><a href="#1-first-setup">1. First setup</a></li><li><a href="#2-signing-in-and-locking-the-screen">2. Signing in and locking the screen</a></li><li><a href="#3-selling">3. Selling</a><ul><li><a href="#discounts">Discounts</a></li><li><a href="#business-invoice">Business invoice</a></li></ul></li><li><a href="#4-voids-and-returns">4. Voids and returns</a></li><li><a href="#5-shifts-and-end-of-day">5. Shifts and end of day</a></li><li><a href="#6-kitchen-and-held-orders">6. Kitchen and held orders</a></li><li><a href="#7-products-and-stock">7. Products and stock</a></li><li><a href="#8-customers-and-utang">8. Customers and utang</a></li><li><a href="#9-vouchers">9. Vouchers</a><ul><li><a href="#make-a-voucher">Make a voucher</a></li><li><a href="#see-how-it-is-used">See how it is used</a></li><li><a href="#use-a-voucher-at-the-till">Use a voucher at the till</a></li></ul></li><li><a href="#10-users-and-permissions">10. Users and permissions</a><ul><li><a href="#your-license">Your license</a></li></ul></li><li><a href="#11-settings">11. Settings</a></li><li><a href="#12-printers-and-cash-drawer">12. Printers and cash drawer</a></li><li><a href="#13-when-the-connection-is-lost">13. When the connection is lost</a></li><li><a href="#14-backup-and-restore">14. Backup and restore</a></li><li><a href="#15-updates">15. Updates</a></li><li><a href="#16-government-reports">16. Government reports</a></li><li><a href="#17-keyboard-shortcuts">17. Keyboard shortcuts</a></li><li><a href="#18-problems-and-answers">18. Problems and answers</a></li><li><a href="#19-if-smepos-shows-an-error-or-closes-by-itself">19. If SmePos shows an error or closes by itself</a></li></ul></nav></aside>
+  <main id="main">
+<div class="tools"><input id="q" type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off"><button id="print" type="button" class="btn ghost">Print or save as PDF</button></div><p id="none" hidden>Nothing found. Try another word.</p><article id="manual"><h1 id="smepos-user-manual">SmePos User Manual</h1>
+<p>For version 1.0.1</p>
+<p>This manual is for store owners, managers and cashiers. Read section 1 once. Cashiers only need sections 2 to 5.</p>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#1-first-setup">First setup</a></li>
+<li><a href="#2-signing-in-and-locking-the-screen">Signing in and locking the screen</a></li>
+<li><a href="#3-selling">Selling</a></li>
+<li><a href="#4-voids-and-returns">Voids and returns</a></li>
+<li><a href="#5-shifts-and-end-of-day">Shifts and end of day</a></li>
+<li><a href="#6-kitchen-and-held-orders">Kitchen and held orders</a></li>
+<li><a href="#7-products-and-stock">Products and stock</a></li>
+<li><a href="#8-customers-and-utang">Customers and utang</a></li>
+<li><a href="#9-vouchers">Vouchers</a></li>
+<li><a href="#10-users-and-permissions">Users and permissions</a></li>
+<li><a href="#11-settings">Settings</a></li>
+<li><a href="#12-printers-and-cash-drawer">Printers and cash drawer</a></li>
+<li><a href="#13-when-the-connection-is-lost">When the connection is lost</a></li>
+<li><a href="#14-backup-and-restore">Backup and restore</a></li>
+<li><a href="#15-updates">Updates</a></li>
+<li><a href="#16-government-reports">Government reports</a></li>
+<li><a href="#17-keyboard-shortcuts">Keyboard shortcuts</a></li>
+<li><a href="#18-problems-and-answers">Problems and answers</a></li>
+<li><a href="#19-if-smepos-shows-an-error-or-closes-by-itself">If SmePos shows an error or closes by itself</a></li>
+</ol>
+<hr />
+<h2 id="1-first-setup">1. First setup</h2>
+<p>You need a Windows 10 or 11 PC (64-bit) and a MySQL 8 database, on the same PC or on another PC in the store.</p>
+<ol>
+<li>Put <code>SmePos.exe</code> in its own folder, for example <code>C:\SmePos</code>, and open it.</li>
+<li><strong>Database.</strong> Type where the MySQL server is and test the connection. A second PC that uses the same database joins the same store.</li>
+<li><strong>Business and administrator.</strong> Type your business name and make the first account. This account can do everything, so choose a strong password and keep it safe.</li>
+<li><strong>License.</strong> Click <strong>Copy both</strong> and send the text to your SmePos seller. You get a <code>.lic</code> file back. Click <strong>Choose file</strong>, select it, and activate.</li>
+</ol>
+<p>Then open <strong>Settings</strong> and fill in your address, TIN, logo and printer (section 11).</p>
+<h2 id="2-signing-in-and-locking-the-screen">2. Signing in and locking the screen</h2>
+<ul>
+<li>Sign in with your own account. Never share accounts: every action is recorded with your name.</li>
+<li>Lock the screen with the lock button beside your name, or <code>Ctrl + L</code>. It also locks by itself when nobody uses it.</li>
+<li>Set a <strong>PIN</strong> to unlock faster: click your name, then <strong>PIN</strong>. After 3 wrong PINs the password is required.</li>
+<li>The <strong>X</strong> button only hides SmePos. It stays beside the clock. Click its icon to open it again. To close it completely, right-click the icon and choose <strong>Exit</strong>.</li>
+</ul>
+<h2 id="3-selling">3. Selling</h2>
+<p>You must open a shift first (section 5).</p>
+<ol>
+<li>Scan the barcode, or type the name and press Enter. For five pieces at once, type <code>5*</code> and then scan.</li>
+<li>Change the quantity with <strong>+</strong> and <strong>−</strong>, or press F5 to type it.</li>
+<li>Click <strong>Payment</strong> or press F12.</li>
+<li>Choose how the customer pays, type the amount and confirm. The change is shown, the invoice prints and the cash drawer opens.</li>
+</ol>
+<p><img src="../img/sell.png" loading="lazy" alt="The Sell screen with an order" /></p>
+<p><img src="../img/payment.png" loading="lazy" alt="The payment window" /></p>
+<p><img src="../img/receipt.png" loading="lazy" alt="The invoice on the screen" /></p>
+<h3 id="discounts">Discounts</h3>
+<p>Choose the item and press F4.</p>
+<table>
+<thead>
+<tr>
+<th>Discount</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Percent or amount</td>
+<td>Your own promo. May need a supervisor</td>
+</tr>
+<tr>
+<td>Senior Citizen, PWD</td>
+<td>Takes off the VAT, then 20%</td>
+</tr>
+<tr>
+<td>National athlete or coach</td>
+<td>20% off. The VAT stays</td>
+</tr>
+<tr>
+<td>Solo parent</td>
+<td>Takes off the VAT, then 10%. Only for the items listed by law for a child up to 6 years old</td>
+</tr>
+<tr>
+<td>Basic necessities</td>
+<td>5% off for seniors and PWDs, up to ₱125 a week per person</td>
+</tr>
+</tbody>
+</table>
+<p>Choose <strong>This item</strong> or <strong>Whole order</strong>. An amount off the whole order is divided over the items. A promo for the whole order does not change items that already have a discount by law.</p>
+<p><img src="../img/discount.png" loading="lazy" alt="The discount window" /></p>
+<p>For discounts by law, type the <strong>name</strong> and <strong>ID number</strong> of the person. Give the discount only on that person's own items. One invoice can have only one kind of discount by law.</p>
+<h3 id="business-invoice">Business invoice</h3>
+<p>When a company buys and needs its TIN on the invoice, click <strong>Business invoice</strong> (F10) and type the name, TIN and address. A saved customer with a TIN fills this in by itself.</p>
+<h2 id="4-voids-and-returns">4. Voids and returns</h2>
+<p><strong>Not paid yet:</strong> click the bin icon on an item, or <strong>Clear order</strong> for everything.</p>
+<p><strong>Already paid:</strong> click <strong>Void / Return</strong> or press F3.</p>
+<ol>
+<li>The last invoice is shown. For another one, type its number and click <strong>Find</strong>.</li>
+<li>Choose:
+<ul>
+<li><strong>Void whole order:</strong> only during the same shift, and only if nothing was returned yet.</li>
+<li><strong>Only some items…:</strong> choose the items and how many.</li>
+</ul>
+</li>
+<li>Type the reason.</li>
+<li>The supervisor chooses their name and types their <strong>PIN</strong>. After 3 wrong PINs, the username and password are needed; after that the PIN works again. The cashier stays signed in, and the order on the screen does not change.</li>
+</ol>
+<p>Supervisors set their PIN under their name, <strong>PIN</strong>. Under <strong>My approvals</strong> they see everything that was approved with their account: the invoice, the cashier, the till and the time.</p>
+<p>The invoice is never deleted. A void slip or return slip with its own number is printed.</p>
+<p><img src="../img/return.png" loading="lazy" alt="The return window" /></p>
+<p><img src="../img/approvals.png" loading="lazy" alt="My approvals for a supervisor" /></p>
+<h2 id="5-shifts-and-end-of-day">5. Shifts and end of day</h2>
+<p>Everything here is on the <strong>Shift</strong> page.</p>
+<ul>
+<li><strong>Open a shift:</strong> count your starting cash and type it.</li>
+<li><strong>Cash out / Cash in:</strong> for money that is not a sale, such as a bank deposit or more coins. Cash out needs a supervisor.</li>
+<li><strong>Open drawer:</strong> opens the drawer without a sale. It needs a reason and a supervisor.</li>
+<li><strong>Print X-reading:</strong> shows the totals of your shift. You can print it any time.</li>
+<li><strong>Close the shift:</strong> count the cash, type the total and click <strong>Close shift</strong>. The difference is shown.</li>
+<li><strong>Z-reading:</strong> the end-of-day report, for users who have the right. Close all shifts first. It cannot be undone. You can print a copy of old ones from the list.</li>
+</ul>
+<p>If the till has a BIR Permit to Use number in Settings, it cannot sell again on the same day after the Z-reading.</p>
+<p><img src="../img/shift.png" loading="lazy" alt="The Shift page" /></p>
+<h2 id="6-kitchen-and-held-orders">6. Kitchen and held orders</h2>
+<ul>
+<li><strong>Hold</strong> (F9) keeps an order for later, for example a table that is still eating. <strong>Recall</strong> (F7) brings it back.</li>
+<li><strong>Kitchen</strong> (F11) sends the new items to the cook.</li>
+<li>On another PC, sign in with a <strong>Kitchen</strong> account to see the Kitchen screen. The cook marks orders as started and ready, and the cashier sees it.</li>
+</ul>
+<p>Turn these on in <strong>Settings &gt; Selling</strong>.</p>
+<p><img src="../img/kitchen.png" loading="lazy" alt="The Kitchen screen" /></p>
+<h2 id="7-products-and-stock">7. Products and stock</h2>
+<ul>
+<li><strong>Products:</strong> add items with a price, barcode, photo, sizes or packs, add-ons and recipes. A recipe takes its ingredients from the stock when the item is sold.</li>
+</ul>
+<p><img src="../img/products.png" loading="lazy" alt="The Products page" /></p>
+<ul>
+<li><strong>Inventory:</strong> receive deliveries, correct the stock and see every movement.</li>
+<li><strong>Suppliers:</strong> who you buy from, and which products they sell.</li>
+</ul>
+<p>An item, customer or supplier that is already in your records is set to inactive instead of deleted, so your history stays complete.</p>
+<p><img src="../img/inventory.png" loading="lazy" alt="The Inventory page" /></p>
+<h2 id="8-customers-and-utang">8. Customers and utang</h2>
+<p>Turn on <strong>Utang</strong> in <strong>Settings &gt; Selling</strong> first.</p>
+<ol>
+<li>On the <strong>Customers</strong> page, add the customer and set a credit limit.</li>
+<li>While selling, choose the customer (F6), then choose <strong>Utang</strong> as the payment.</li>
+<li>When they pay, open the customer, type the amount under <strong>Receive payment</strong> and click <strong>Record payment</strong>.</li>
+</ol>
+<p><img src="../img/utang.png" loading="lazy" alt="A customer with utang" /></p>
+<h2 id="9-vouchers">9. Vouchers</h2>
+<p>A voucher is a code that takes money off an order, for example &quot;buy at least ₱500 and get ₱50 off&quot;. Vouchers come with the Standard and Pro plans. If your plan does not have them, the Vouchers page and the Voucher button are not shown.</p>
+<h3 id="make-a-voucher">Make a voucher</h3>
+<p>Open <strong>Vouchers</strong> in the menu and click <strong>+ New</strong>. Only a manager or administrator can do this.</p>
+<table>
+<thead>
+<tr>
+<th>You choose</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pesos off or Percent off</td>
+<td>A fixed amount, or a percent. For a percent you can also set the most it may take off, for example 10% but at most ₱200</td>
+</tr>
+<tr>
+<td>Minimum purchase</td>
+<td>The customer must buy at least this much. Only the items the voucher is good for are counted</td>
+</tr>
+<tr>
+<td>Only for items of</td>
+<td>All items, or one category</td>
+</tr>
+<tr>
+<td>First day and last day</td>
+<td>The days it can be used. The last day still counts</td>
+</tr>
+<tr>
+<td>Good on these days</td>
+<td>Tick the days of the week, for example only Mondays and Fridays</td>
+</tr>
+<tr>
+<td>Uses for each customer</td>
+<td>How often one customer may use it. The cashier must then choose the customer (F6) before using the voucher</td>
+</tr>
+</tbody>
+</table>
+<p>Then choose how the codes work:</p>
+<ul>
+<li><strong>One code for everybody</strong>, for example <code>SAVE50</code>. You choose how many times it can be used in all, for example 100. Click <strong>Make one</strong> if you want SmePos to think of a code.</li>
+<li><strong>Many different codes.</strong> SmePos makes the number of codes you ask for, for example 100. Each code is random, works only once and cannot be guessed. You can type the start of the codes, for example <code>XMAS</code>, which gives <code>XMAS-K7M3Q9TA</code>. Letters that look alike (O and 0, I and 1) are not used, so a code can be read from paper.</li>
+</ul>
+<p>Capital or small letters do not matter when the code is typed.</p>
+<p>A sales promo that is open to the public may need a permit from the DTI. Please check before you start.</p>
+<h3 id="see-how-it-is-used">See how it is used</h3>
+<p>The list shows each voucher with its status: <strong>Active</strong>, <strong>Not started</strong>, <strong>Ended</strong>, <strong>Used up</strong> or <strong>Off</strong>. Click a voucher to see how many times it was used, how much it gave away, and its codes.</p>
+<ul>
+<li><strong>Copy</strong> copies the chosen code, or all codes when none is chosen.</li>
+<li><strong>Export CSV</strong> saves all codes in a file that Excel opens, for example to send them by e-mail or text.</li>
+<li><strong>Print slips</strong> prints one small slip for each unused code on the receipt printer. Hand the slips out or stick them on cards.</li>
+<li><strong>More codes</strong> makes more random codes for the same voucher.</li>
+<li><strong>Switch off</strong> stops the voucher at once. <strong>Edit &gt; Delete</strong> removes it. A voucher that was already used is only switched off, so your records stay complete.</li>
+</ul>
+<h3 id="use-a-voucher-at-the-till">Use a voucher at the till</h3>
+<ol>
+<li>Add the items to the order.</li>
+<li>Press <code>Ctrl + D</code> or click <strong>Voucher</strong>, and type or scan the code. Or scan the code in the search box, the same way as a product.</li>
+<li>The discount shows at once, with the code. Click the <strong>x</strong> to take it off.</li>
+<li>Take payment as usual. The invoice shows <strong>Voucher (CODE)</strong> with the amount.</li>
+</ol>
+<p>Good to know:</p>
+<ul>
+<li>Only one voucher can be used on an order.</li>
+<li>A voucher cannot be used together with a discount by law (Senior Citizen, PWD, athlete, solo parent, basic necessities). Items that already have a discount of your own (percent or amount) are left out of the voucher.</li>
+<li>If you change the order and it no longer qualifies, for example the customer takes something back and the purchase is under the minimum, the voucher comes off and SmePos tells you why.</li>
+<li>The server checks the voucher again at payment. If it says no, for example because someone else used the last use a moment ago, the message is shown and the voucher is taken off so you can go on.</li>
+<li>Vouchers need the connection to the server. They cannot be used while selling offline.</li>
+<li><strong>Hold</strong> does not keep the voucher. Add it again after you recall the order.</li>
+<li>If the sale is voided, the voucher can be used again. If an item is returned, the customer gets back what they paid for it, after the voucher.</li>
+<li>In the Z-reading, vouchers are counted in <strong>Other Discount</strong>.</li>
+</ul>
+<h2 id="10-users-and-permissions">10. Users and permissions</h2>
+<p>Only an administrator can manage users.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Usually can</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cashier</td>
+<td>Sell and handle their own shift</td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td>Also approve voids, returns, discounts and price changes</td>
+</tr>
+<tr>
+<td>Manager</td>
+<td>Also reports, products, stock and the Z-reading</td>
+</tr>
+<tr>
+<td>Administrator</td>
+<td>Everything, including users, backup, restore and updates</td>
+</tr>
+<tr>
+<td>Kitchen</td>
+<td>Only the Kitchen screen</td>
+</tr>
+</tbody>
+</table>
+<p>You can change what a role may do on the <strong>Users</strong> page. For a supervisor's approval on every removed item, take the check off <strong>Remove items from an order</strong> for Cashier.</p>
+<p>The <strong>Audit</strong> page shows who did what and when.</p>
+<h3 id="your-license">Your license</h3>
+<p>The license decides the plan, the number of computers and the end date. See it in <strong>Settings &gt; License and about</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>What it adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basic</td>
+<td>Selling, voids and returns, discounts by law, readings, government reports, utang, offline selling, backup</td>
+</tr>
+<tr>
+<td>Standard</td>
+<td>Inventory, suppliers, sales reports and vouchers</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>The kitchen screen and your own logo and colors</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>An administrator sees a reminder 14 days before the end. After the end date you have 7 more days.</li>
+<li>Then the <strong>License expired</strong> screen appears and selling stops. Your data is safe, and <strong>View my records</strong> still opens your reports.</li>
+<li>To renew, click <strong>Copy</strong>, send the codes to your seller, then click <strong>Renew or add a new license</strong> and choose the file. It works at once on all computers.</li>
+<li><strong>A computer broke?</strong> Sign in as administrator on the new one. SmePos offers to take the place of the old one. If your license is only for listed computers, ask your seller for a new license first.</li>
+</ul>
+<h2 id="11-settings">11. Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What is there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business</td>
+<td>Address, TIN, VAT, text on the invoice</td>
+</tr>
+<tr>
+<td>Logo and colors</td>
+<td>Your logo, 13 ready-made themes, or your own colors</td>
+</tr>
+<tr>
+<td>Selling</td>
+<td>Business type, tables, kitchen, customer credit</td>
+</tr>
+<tr>
+<td>This PC</td>
+<td>Printers, cash drawer and the BIR numbers of this machine</td>
+</tr>
+<tr>
+<td>Backup</td>
+<td>Automatic backups and restore (administrator)</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>New versions (administrator)</td>
+</tr>
+<tr>
+<td>License and about</td>
+<td>Your license and the version</td>
+</tr>
+</tbody>
+</table>
+<p><img src="../img/colors.png" loading="lazy" alt="Logo and colors in Settings" /></p>
+<p>Write the TIN like <code>123-456-789-00000</code>. The last 5 digits are the branch code; <code>00000</code> is the head office.</p>
+<p>Do not print &quot;No return, no exchange&quot;: the DTI does not allow it, so SmePos refuses that text.</p>
+<h2 id="12-printers-and-cash-drawer">12. Printers and cash drawer</h2>
+<p><strong>Receipt printer:</strong> install it in Windows first. Then choose it in <strong>Settings &gt; This PC</strong>. Use a width of 32 for 58 mm paper, and 42 to 48 for 80 mm paper. Thermal receipt printers that use ESC/POS commands are supported; most brands do.</p>
+<p><strong>Cash drawer:</strong></p>
+<ol>
+<li>Choose how it is connected. Most drawers plug into the receipt printer.</li>
+<li>Keep the opening signal on <strong>Standard</strong>.</li>
+<li>Click <strong>Test drawer</strong>. If it does not open, try another signal, or type the codes from the printer's manual.</li>
+</ol>
+<p>If a printer fails, the sale is still saved and the invoice is shown on the screen.</p>
+<h2 id="13-when-the-connection-is-lost">13. When the connection is lost</h2>
+<p>You can keep selling when the database server cannot be reached. The top of the screen shows <strong>Offline</strong>.</p>
+<ul>
+<li>Invoices still print, and their numbers stay the same.</li>
+<li>Sales are kept safely on the PC and sent by themselves when the connection is back.</li>
+<li>Voids, returns, utang, held orders and supervisor approvals need the connection.</li>
+<li>Do the Z-reading after all offline sales are sent.</li>
+</ul>
+<h2 id="14-backup-and-restore">14. Backup and restore</h2>
+<p>Only an administrator can do this, in <strong>Settings &gt; Backup</strong>.</p>
+<ul>
+<li>Turn on automatic backup, and choose the folder, the time and a <strong>backup password</strong>. A USB drive or another PC is safer than the same disk.</li>
+<li><strong>Write the password down and keep it safe.</strong> Without it nobody can open the backup, not even the developer.</li>
+<li><strong>Restore</strong> replaces everything in the database with the backup. Sales made after that backup are lost. SmePos first makes a safety backup of the present data.</li>
+<li>After a restore, invoice numbers continue after the last one this PC printed, so no number is used twice. Sign in on every till after a restore.</li>
+</ul>
+<h2 id="15-updates">15. Updates</h2>
+<p>An administrator sees a message when a new version is ready.</p>
+<ol>
+<li>Finish the sale on the screen.</li>
+<li>Click <strong>Update now</strong>. SmePos closes and opens again.</li>
+</ol>
+<p>Your data stays. Before the database is changed, SmePos makes a safety backup. If the new version does not start, the old one comes back by itself.</p>
+<h2 id="16-government-reports">16. Government reports</h2>
+<p>The <strong>Government reports</strong> page makes files for your accountant, the BIR and your city or municipality: sales summary, sales journal, senior and PWD books, void and return reports, inventory list, e-journal and more.</p>
+<ol>
+<li>Choose the period and the terminal.</li>
+<li>Check the reports you need.</li>
+<li>Click <strong>Export selected</strong>, or <strong>Package</strong> to get all files together.</li>
+</ol>
+<p>Reports marked <strong>Provisional</strong> have a layout that is not officially confirmed. Ask your accountant or RDO before you submit them. See GOVERNMENT-REPORTS.md.</p>
+<p>SmePos is <strong>not</strong> BIR accredited. Ask your RDO what your store needs, such as a Permit to Use, before you use it for official invoices.</p>
+<h2 id="17-keyboard-shortcuts">17. Keyboard shortcuts</h2>
+<p>Press <strong>F1</strong> in the program to see this list.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F2</td>
+<td>Search or scan</td>
+</tr>
+<tr>
+<td><code>5*</code> then scan</td>
+<td>Add 5 pieces</td>
+</tr>
+<tr>
+<td>↓</td>
+<td>Go to the product list</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Discount</td>
+</tr>
+<tr>
+<td>Ctrl + D</td>
+<td>Voucher</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Type a quantity</td>
+</tr>
+<tr>
+<td>+ and −</td>
+<td>One more, one less</td>
+</tr>
+<tr>
+<td>↑ and ↓</td>
+<td>Choose an item in the order</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>Remove the item</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Void or return</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Customer</td>
+</tr>
+<tr>
+<td>F7 / F9</td>
+<td>Recall / hold</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>Business invoice</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>Send to the kitchen</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>Payment</td>
+</tr>
+<tr>
+<td>Ctrl + 1 to 9</td>
+<td>Open a page</td>
+</tr>
+<tr>
+<td>Ctrl + L</td>
+<td>Lock the screen</td>
+</tr>
+</tbody>
+</table>
+<p><strong>+</strong>, <strong>−</strong>, <strong>↑</strong> and <strong>↓</strong> work on the order when the search box is empty.</p>
+<p>In the payment window: F1 to F5 choose the payment method, F6 is the exact amount, F7 to F10 are ₱100, ₱200, ₱500 and ₱1,000.</p>
+<h2 id="18-problems-and-answers">18. Problems and answers</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;Windows protected your PC&quot;</td>
+<td>Click <strong>More info</strong>, then <strong>Run anyway</strong>. Only do this for a file you got from the official page</td>
+</tr>
+<tr>
+<td>Cannot connect to the database</td>
+<td>Check that the server PC is on and connected to the network, then click <strong>Try again</strong></td>
+</tr>
+<tr>
+<td>Nothing prints</td>
+<td>Check the paper, the cable and the printer chosen in <strong>Settings &gt; This PC</strong></td>
+</tr>
+<tr>
+<td>The drawer does not open</td>
+<td>Use <strong>Test drawer</strong> and try another opening signal. You can always use the key</td>
+</tr>
+<tr>
+<td>The account is locked after wrong passwords</td>
+<td>Wait a few minutes, or ask an administrator to set a new password</td>
+</tr>
+<tr>
+<td>A sale cannot be voided</td>
+<td>It is from an earlier shift, or some items were already returned. Use <strong>Only some items…</strong></td>
+</tr>
+<tr>
+<td>The license has expired</td>
+<td>Click <strong>Copy</strong> on the <strong>License expired</strong> screen, send it to your seller, then add the file you get back</td>
+</tr>
+<tr>
+<td>SmePos is not on the screen</td>
+<td>Look beside the clock and click its icon</td>
+</tr>
+</tbody>
+</table>
+<h2 id="19-if-smepos-shows-an-error-or-closes-by-itself">19. If SmePos shows an error or closes by itself</h2>
+<p>SmePos saves a <strong>problem report</strong> on the PC every time it has an error it did not expect, and when it did not close properly (for example after a power cut). Nothing is sent anywhere. The report only helps your SmePos seller find the cause.</p>
+<ul>
+<li><strong>A message with &quot;ref&quot; and a number:</strong> that action did not work, but SmePos keeps running. Try again. If it comes back, tell your seller the ref number.</li>
+<li><strong>SmePos closes by itself:</strong> if it had been open for a while, it opens again by itself. Your sales are safe.</li>
+<li><strong>The next time an administrator signs in,</strong> a message says a report was saved.</li>
+</ul>
+<p>To send a report: sign in as an administrator, go to <strong>Settings &gt; Problem reports</strong>, click the newest one, then <strong>Copy</strong> and paste it in a message to your seller. <strong>Save to file…</strong> saves it as a text file, and <strong>Open folder</strong> shows where the files are. Passwords, PINs and license text are hidden in the reports. SmePos keeps the newest 50. <strong>Delete all</strong> removes them; do that only after your seller has the ones they need.</p>
+<hr />
+<p>Developed by: Norell Mantilla, NRLDCM™
+© 2026 Norell Mantilla (NRLDCM™). All rights reserved.</p>
+</article>
+  </main>
+</div>
+<footer class="foot">
+  <a class="brand" href="../index.html">SmePos</a>
+  <p class="links"><a href="../docs/index.html">User manual</a><a href="https://github.com/nrldcm/sme-pos/releases/latest">Download</a><a href="../index.html#contact">Contact us</a></p>
+  <p>&copy; 2026 Norell Mantilla (NRLDCM&trade;). All rights reserved.</p>
+  <p class="dev">Developed by: Norell Mantilla</p>
+</footer>
+</div>
+</body>
+</html>

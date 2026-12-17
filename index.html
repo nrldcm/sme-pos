@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="SmePos is a point of sale for small shops, restaurants and pharmacies in the Philippines. Works offline. Prints invoices and helps prepare BIR reports.">
+<title>SmePos: point of sale for small shops in the Philippines</title>
+<link rel="preload" href="./fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./site.css">
+<script src="./site.js" defer></script>
+</head>
+<body class="home">
+<div class="sheet">
+<header class="top">
+  <a class="brand" href="./index.html">SmePos</a>
+  <nav class="main" aria-label="Main">
+    <a href="./index.html#features">Features</a>
+    <a href="./index.html#plans">Plans</a>
+    <a href="./index.html#faq">Questions</a>
+    <a href="./docs/index.html" data-nav="docs">User manual</a>
+    <a href="./index.html#contact">Contact us</a>
+  </nav>
+  <a class="btn" href="https://github.com/nrldcm/sme-pos/releases/latest">Download</a>
+  <button id="menu" type="button" aria-label="Open the menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="shell">
+  <aside id="side" class="side"><nav aria-label="Contents"></nav></aside>
+  <main id="main">
+<section class="hero">
+  <div>
+    <p class="eyebrow">- 14-day trial, all features</p>
+    <h1>Your whole store on one counter.</h1>
+    <p class="sub">Sell, print invoices, and keep track of stock and utang. Made for shops in the Philippines.</p>
+    <p class="cta"><a class="btn" href="https://github.com/nrldcm/sme-pos/releases/latest">Download for Windows</a><a class="btn line" href="#features">See how it works</a></p>
+  </div>
+  <img src="./img/counter.webp" width="1240" height="794" alt="A store counter with SmePos on the screen, a cash drawer and a receipt printer">
+</section>
+
+<section class="works">
+  <p>Works with the equipment you already have</p>
+  <ul><li>Receipt printers</li><li>Cash drawers</li><li>Barcode scanners</li><li>Kitchen screens</li><li>Windows 10 and 11</li></ul>
+</section>
+
+<section class="sale" id="features">
+  <div class="say">
+    <h2>One sale, three keys.</h2>
+    <p>A cashier never has to touch the mouse. Press <kbd>F1</kbd> in SmePos to see every shortcut.</p>
+  </div>
+  <ol>
+    <li><kbd>F2</kbd><div><h3>Scan</h3><p>Or type the name. For five pieces at once, type <code>5*</code> and scan.</p></div></li>
+    <li><kbd>F4</kbd><div><h3>Discount</h3><p>Senior, PWD or your own promo. The VAT is worked out for you.</p></div></li>
+    <li><kbd>F12</kbd><div><h3>Payment</h3><p>The change is shown, the invoice prints and the drawer opens.</p></div></li>
+  </ol>
+  <img src="./img/sell.png" width="1350" height="689" loading="lazy" alt="The Sell screen of SmePos with an order in progress">
+</section>
+
+<section class="pair">
+  <div class="tile dark">
+    <h2>The connection drops. The line keeps moving.</h2>
+    <p>When the database cannot be reached, SmePos goes on selling and printing on this PC. The sales are sent when the connection is back.</p>
+    <p class="state"><span>Offline</span> 3 sales waiting <b>Online</b> 3 sales sent</p>
+  </div>
+  <div class="tile yellow">
+    <h2>A wrong item? The supervisor types a PIN.</h2>
+    <p>The cashier stays signed in and the order stays on the screen. Every void is recorded: which invoice, which cashier, who approved it and when.</p>
+    <p class="pin" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
+  </div>
+</section>
+
+<section class="row">
+  <div><h2>Utang, without the notebook.</h2><p>Give each regular customer a limit. See who owes you, take a payment in seconds and show them the whole history when they ask.</p></div>
+  <img src="./img/utang.png" width="1350" height="689" loading="lazy" alt="A customer page with the amount owed, the credit limit and the history">
+</section>
+
+<section class="row flip">
+  <div><h2>The cook reads a screen, not handwriting.</h2><p>Orders appear in the kitchen the moment they are sent. The cashier sees when a table is ready. <span class="plan">Pro</span></p></div>
+  <img src="./img/kitchen.png" width="1350" height="689" loading="lazy" alt="The Kitchen screen with new, preparing and ready orders">
+</section>
+
+<section class="row">
+  <div><h2>Know what is left on the shelf.</h2><p>Receive deliveries, correct the stock and see what is running low before a customer asks for it. <span class="plan">Standard and Pro</span></p></div>
+  <img src="./img/inventory.png" width="1350" height="689" loading="lazy" alt="The Inventory page with the stock of every product">
+</section>
+
+<section class="also">
+  <h2>Also inside</h2>
+  <ul>
+    <li><b>Vouchers</b> One code for everybody, or a hundred codes that work once.</li>
+    <li><b>Shifts and readings</b> X and Z readings, with the cash difference shown at once.</li>
+    <li><b>Government reports</b> The files your accountant and the BIR ask for, ready to export.</li>
+    <li><b>Backup</b> Automatic, locked with a password, on a USB drive or another PC.</li>
+    <li><b>Your colors</b> 13 ready-made themes, or your own logo and colors.</li>
+    <li><b>Updates</b> One click. If a new version does not start, the old one comes back.</li>
+  </ul>
+</section>
+
+<section class="plans" id="plans">
+  <div class="say"><h2>Pick a plan by what your store does.</h2><p>Selling, invoices, voids and returns, discounts by law, readings, government reports, utang, offline selling and backup are in every plan.</p></div>
+  <div class="cols">
+    <div><h3>Basic</h3><p>Sari-sari and small stores</p><ul><li>Everything above</li></ul><a class="btn line" href="#contact" data-plan="Basic">Get Basic</a></div>
+    <div class="on"><h3>Standard</h3><p>Mini-marts, retail stores, pharmacies</p><ul><li>Everything in Basic</li><li>Inventory and suppliers</li><li>Sales reports</li><li>Vouchers</li></ul><a class="btn" href="#contact" data-plan="Standard">Get Standard</a></div>
+    <div><h3>Pro</h3><p>Restaurants, mall shops, many counters</p><ul><li>Everything in Standard</li><li>Kitchen screen</li><li>Your own logo and colors</li></ul><a class="btn line" href="#contact" data-plan="Pro">Get Pro</a></div>
+  </div>
+  <p class="ask">Not sure yet? <a href="#contact" data-plan="14-day trial">Ask for the 14-day trial</a>, all features included.</p>
+</section>
+
+<section class="faq" id="faq">
+  <h2>Questions</h2>
+  <div>
+  <details><summary>Is SmePos accredited by the BIR?</summary><p>No. SmePos helps prepare the files your accountant and the BIR ask for, but it is not BIR accredited. Registering your POS with the BIR, such as getting a Permit to Use, is the store's own step. Ask your RDO what your store needs before you use SmePos for official invoices.</p></details>
+  <details><summary>Does it work without internet?</summary><p>Yes, for selling. The top of the screen shows Offline, invoices still print and sales are sent by themselves when the connection is back. Voids, returns, utang, held orders and supervisor approvals need the connection to your database.</p></details>
+  <details><summary>Can two or more counters share one store?</summary><p>Yes. Every PC that uses the same database joins the same store. The number of computers depends on your license.</p></details>
+  <details><summary>Windows says "Windows protected your PC". Is that normal?</summary><p>For a new program it can be. Click <strong>More info</strong>, then <strong>Run anyway</strong>, but only for a file you got from the official download page.</p></details>
+  <details><summary>What if I lose my data or my PC breaks?</summary><p>Turn on automatic backup in Settings and keep the backup on a USB drive or another PC. Write the backup password down, because without it nobody can open the backup. If a computer breaks, sign in as administrator on the new one and SmePos offers to take its place.</p></details>
+  <details><summary>How do updates work?</summary><p>An administrator sees a message when a new version is ready and clicks Update now. Your data stays, a safety backup is made first, and if the new version does not start, the old one comes back by itself.</p></details>
+  <details><summary>What happens when my license ends?</summary><p>You get a reminder 14 days before the end and 7 more days after it. Then selling stops, but your data is safe and you can still open your records and reports. Renew with a new license file from your seller.</p></details>
+  <details><summary>Where can I ask a question or report a problem?</summary><p>Write to us with the <a href="#contact">contact form</a>. Please never send a password or a PIN.</p></details>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="say">
+    <h2>Contact us</h2>
+    <p>Choose what you need and fill in the boxes. We write the email for you, and you only press Send.</p>
+    <div class="mail" aria-live="polite"><p><span>To</span> SmePos</p><p><span>Subject</span> <b id="c-subject"></b></p><pre id="c-body"></pre></div>
+  </div>
+  <form id="c-form" novalidate>
+    <fieldset class="topics"><legend>What do you need?</legend>
+      <label><input type="radio" name="type" value="order" checked><span>Get SmePos</span></label><label><input type="radio" name="type" value="license"><span>License</span></label><label><input type="radio" name="type" value="problem"><span>Report a problem</span></label><label><input type="radio" name="type" value="question"><span>Question</span></label>
+    </fieldset>
+    <div class="fields">
+      <label data-for="order license problem">Store name<input name="store" type="text" maxlength="80" required autocomplete="organization"></label>
+      <label data-for="order license problem question">Your name<input name="name" type="text" maxlength="80" required autocomplete="name"></label>
+      <label data-for="order license problem question">Phone number (optional)<input name="phone" type="text" maxlength="80" inputmode="tel" autocomplete="tel"></label>
+      <label data-for="order">City or town<input name="place" type="text" maxlength="80" autocomplete="address-level2"></label>
+      <label data-for="order">Kind of store<select name="kind"><option value="">Choose one</option><option>Sari-sari store</option><option>Mini-mart or grocery</option><option>Restaurant or cafe</option><option>Pharmacy</option><option>Retail or mall shop</option><option>Other</option></select></label>
+      <label data-for="license">What do you need?<select name="want"><option>Renew the same plan</option><option>Change to another plan</option><option>Add more computers</option><option>Replace a computer</option></select></label>
+      <label data-for="order license">Plan<select name="plan"><option>14-day trial</option><option>Basic</option><option>Standard</option><option>Pro</option><option>Not sure yet</option></select></label>
+      <label data-for="order license">How many computers?<input name="pcs" type="number" min="1" max="100" value="1"></label>
+      <label data-for="license" class=wide>Installation ID<input name="install" type="text" maxlength="80" placeholder="Settings &gt; License and about" autocomplete="off" spellcheck="false"></label>
+      <label data-for="license" class=wide>Machine ID<input name="machine" type="text" maxlength="80" placeholder="Click Copy both in SmePos, then paste here" autocomplete="off" spellcheck="false"></label>
+      <label data-for="problem">How bad is it?<select name="bad"><option>We cannot sell</option><option>We can sell, but something is wrong</option><option>A small problem</option></select></label>
+      <label data-for="problem">Where is the problem?<select name="where"><option>Selling and payment</option><option>Printer or cash drawer</option><option>Signing in or PIN</option><option>Products and stock</option><option>Reports and readings</option><option>Backup and restore</option><option>Update</option><option>License</option><option>Something else</option></select></label>
+      <label data-for="problem">SmePos version (optional)<input name="version" type="text" maxlength="80" placeholder="Settings &gt; License and about"></label>
+      <label data-for="question">What is it about?<select name="about"><option>Price</option><option>Features</option><option>Printers and equipment</option><option>How to use SmePos</option><option>Something else</option></select></label>
+      <label class="wide" data-for="order license problem question"><span id="c-say">Message</span><textarea name="message" rows="4" maxlength="1000"></textarea></label>
+    </div>
+    <p class="hint" data-for="problem">Please attach the report file to the email: in SmePos open Settings &gt; Problem reports &gt; Save to file.</p>
+    <p class="cta"><button type="button" class="btn" data-send="gmail">Open in Gmail</button><button type="button" class="btn line" data-send="app">Other email app</button><button type="button" class="text" data-send="copy">Copy it instead</button></p>
+    <p id="c-status" role="status"></p>
+    <noscript><p>Turn on JavaScript to use this form, or write on our <a href="https://github.com/nrldcm/sme-pos/issues">public questions page</a>.</p></noscript>
+  </form>
+</section>
+
+<section class="start">
+  <h2>Open the store tomorrow with SmePos.</h2>
+  <ol><li>Download SmePos.exe</li><li>Connect your MySQL database</li><li>Make your account</li><li>Add your license</li></ol>
+  <p class="cta"><a class="btn" href="https://github.com/nrldcm/sme-pos/releases/latest">Download for Windows</a><a class="btn line" href="./docs/index.html">Read the user manual</a></p>
+</section>
+
+  </main>
+</div>
+<footer class="foot">
+  <a class="brand" href="./index.html">SmePos</a>
+  <p class="links"><a href="./docs/index.html">User manual</a><a href="https://github.com/nrldcm/sme-pos/releases/latest">Download</a><a href="./index.html#contact">Contact us</a></p>
+  <p>&copy; 2026 Norell Mantilla (NRLDCM&trade;). All rights reserved.</p>
+  <p class="dev">Developed by: Norell Mantilla</p>
+</footer>
+</div>
+</body>
+</html>
