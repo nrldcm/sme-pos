@@ -2,7 +2,7 @@
 
 A point of sale for small shops, restaurants and pharmacies in the Philippines. It sells fast, keeps selling when the connection is lost, prints invoices, tracks stock and utang, and helps prepare the reports your accountant and the BIR ask for.
 
-**[Website](https://nrldcm.github.io/sme-pos/)** · **[User manual](https://nrldcm.github.io/sme-pos/docs/)** · **[Download for Windows](https://github.com/nrldcm/sme-pos/releases/latest)**
+**[Website](https://nrldcm.github.io/sme-pos/)** · **[User Guide](https://nrldcm.github.io/sme-pos/docs/guide/)** · **[Installation and Setup](https://nrldcm.github.io/sme-pos/docs/setup/)** · **[Download for Windows](https://github.com/nrldcm/sme-pos/releases/latest)**
 
 ![The Sell screen of SmePos](img/sell.png)
 
@@ -17,6 +17,9 @@ Please never send a password or a PIN.
 ## What you need
 
 - Windows 10 or 11, 64-bit
-- MySQL 8, on the same PC or on another PC in the store
+- [MySQL Community Server 8.4 LTS](https://dev.mysql.com/downloads/mysql/) (free), on one PC of the store
+- [Microsoft Visual C++ Redistributable x64](https://aka.ms/vs/17/release/vc_redist.x64.exe), on that same PC
+
+Step by step: [Installation and Setup](https://nrldcm.github.io/sme-pos/docs/setup/)
 
 © 2026 Norell Mantilla (NRLDCM™). All rights reserved.

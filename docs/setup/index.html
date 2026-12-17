@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="SmePos is a point of sale for small shops, restaurants and pharmacies in the Philippines. Works offline. Prints invoices and helps prepare BIR reports.">
+<title>SmePos Installation and Setup</title>
+<link rel="preload" href="../../fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<script src="../../site.js" defer></script>
+</head>
+<body class="docs">
+<div class="sheet">
+<header class="top">
+  <a class="brand" href="../../index.html">SmePos</a>
+  <nav class="main" aria-label="Main">
+    <a href="../../index.html#features">Features</a>
+    <a href="../../index.html#plans">Plans</a>
+    <a href="../../index.html#faq">Questions</a>
+    <a href="../../docs/index.html" data-nav="docs">Docs</a>
+    <a href="../../index.html#contact">Contact us</a>
+  </nav>
+  <a class="btn" href="https://github.com/nrldcm/sme-pos/releases/latest">Download</a>
+  <button id="menu" type="button" aria-label="Open the menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="shell">
+  <aside id="side" class="side"><nav aria-label="Contents"><ul><li><a href="#1-what-you-need">1. What you need</a></li><li><a href="#2-downloads">2. Downloads</a></li><li><a href="#3-how-the-parts-fit-together">3. How the parts fit together</a></li><li><a href="#4-install-mysql">4. Install MySQL</a></li><li><a href="#5-install-smepos-on-the-first-computer">5. Install SmePos on the first computer</a></li><li><a href="#6-add-more-computers">6. Add more computers</a></li><li><a href="#7-receipt-printer-drawer-and-scanner">7. Receipt printer, drawer and scanner</a></li><li><a href="#8-backup">8. Backup</a></li><li><a href="#9-updates">9. Updates</a></li><li><a href="#10-stores-with-many-computers">10. Stores with many computers</a></li><li><a href="#11-files-and-folders">11. Files and folders</a></li><li><a href="#12-move-to-a-new-computer">12. Move to a new computer</a></li><li><a href="#13-solve-problems">13. Solve problems</a></li><li><a href="#14-checklist-before-opening-day">14. Checklist before opening day</a></li></ul></nav></aside>
+  <main id="main">
+<div class="tools"><input id="q" type="search" placeholder="Search this guide" aria-label="Search this guide" autocomplete="off"><button id="print" type="button" class="btn ghost">Print or save as PDF</button></div><p id="none" hidden>Nothing found. Try another word.</p><article id="manual"><h1 id="installation-and-setup">Installation and Setup</h1>
+<p>For the person who installs SmePos: the owner's technician, an IT person, or an owner who knows Windows well. How to use SmePos in the store is in the <a href="https://nrldcm.github.io/sme-pos/docs/guide/">User Guide</a>.</p>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#1-what-you-need">What you need</a></li>
+<li><a href="#2-downloads">Downloads</a></li>
+<li><a href="#3-how-the-parts-fit-together">How the parts fit together</a></li>
+<li><a href="#4-install-mysql">Install MySQL</a></li>
+<li><a href="#5-install-smepos-on-the-first-computer">Install SmePos on the first computer</a></li>
+<li><a href="#6-add-more-computers">Add more computers</a></li>
+<li><a href="#7-receipt-printer-drawer-and-scanner">Receipt printer, drawer and scanner</a></li>
+<li><a href="#8-backup">Backup</a></li>
+<li><a href="#9-updates">Updates</a></li>
+<li><a href="#10-stores-with-many-computers">Stores with many computers</a></li>
+<li><a href="#11-files-and-folders">Files and folders</a></li>
+<li><a href="#12-move-to-a-new-computer">Move to a new computer</a></li>
+<li><a href="#13-solve-problems">Solve problems</a></li>
+<li><a href="#14-checklist-before-opening-day">Checklist before opening day</a></li>
+</ol>
+<hr />
+<h2 id="1-what-you-need">1. What you need</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>One computer</th>
+<th>Two to ten</th>
+<th>More than ten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>10 or 11, 64-bit</td>
+<td>the same</td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Till computer</td>
+<td>8 GB memory, SSD</td>
+<td>4 GB memory, SSD</td>
+<td>4 GB memory, SSD</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>on the same computer</td>
+<td>on one of them, or on its own</td>
+<td>on its own computer, 16 GB memory or more, SSD</td>
+</tr>
+<tr>
+<td>Screen</td>
+<td>1366 x 768 or larger</td>
+<td>the same</td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>not needed</td>
+<td>cable and a router</td>
+<td>cable and a switch</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>UPS recommended</td>
+<td>UPS for the database computer</td>
+<td>UPS for the database computer and the switch</td>
+</tr>
+</tbody>
+</table>
+<p>Internet is needed only for updates and for getting the license. Selling does not need it.</p>
+<h2 id="2-downloads">2. Downloads</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+<th>Needed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SmePos</strong></td>
+<td><a href="https://github.com/nrldcm/sme-pos/releases/latest">Latest version</a>, the file <code>SmePos.exe</code></td>
+<td>Yes, on every computer</td>
+</tr>
+<tr>
+<td><strong>MySQL Community Server 8.4 LTS</strong></td>
+<td><a href="https://dev.mysql.com/downloads/mysql/">dev.mysql.com/downloads/mysql</a>, choose version 8.4 LTS, Windows, the MSI file</td>
+<td>Yes, on the database computer only. Free</td>
+</tr>
+<tr>
+<td><strong>Microsoft Visual C++ Redistributable (x64)</strong></td>
+<td><a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Direct download from Microsoft</a></td>
+<td>On the database computer, before MySQL</td>
+</tr>
+<tr>
+<td><strong>Driver of your receipt printer</strong></td>
+<td>The website of the printer's maker</td>
+<td>Yes, if you print</td>
+</tr>
+</tbody>
+</table>
+<p>You do not need to install .NET: it is inside <code>SmePos.exe</code>. On the MySQL page you can click <strong>No thanks, just start my download</strong>; an Oracle account is not needed.</p>
+<p>Only download SmePos from the link above. To check that the file is complete and real, run this command and compare the result with the text in <code>SHA256SUMS.txt</code> on the same page:</p>
+<pre><code>certutil -hashfile SmePos.exe SHA256
+</code></pre>
+<h2 id="3-how-the-parts-fit-together">3. How the parts fit together</h2>
+<ul>
+<li><strong>MySQL</strong> keeps all data of the store: products, sales, customers, users. There is one database for the whole store.</li>
+<li><strong>SmePos.exe</strong> runs on every till, office computer and kitchen screen. All of them use that one database.</li>
+<li>Every computer is registered by itself when somebody signs in, and counts on your license.</li>
+<li>When the database cannot be reached, a till keeps selling. It saves the sales on its own disk and sends them when the database is back.</li>
+</ul>
+<h2 id="4-install-mysql">4. Install MySQL</h2>
+<p>Do this once, on the database computer.</p>
+<ol>
+<li>Install the <strong>Visual C++ Redistributable</strong>, then run the <strong>MySQL</strong> MSI file. Choose the <strong>Typical</strong> setup.</li>
+<li>At the end let it open the <strong>MySQL Configurator</strong>. Use these answers:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Config type</td>
+<td><strong>Development Computer</strong> when people also sell on this computer, <strong>Dedicated Computer</strong> when it is only the server</td>
+</tr>
+<tr>
+<td>TCP/IP, port</td>
+<td>On, <code>3306</code></td>
+</tr>
+<tr>
+<td>Open Windows Firewall ports</td>
+<td>On when other computers will connect</td>
+</tr>
+<tr>
+<td>Root password</td>
+<td>At least 12 characters. Write it down and keep it safe</td>
+</tr>
+<tr>
+<td>Windows service</td>
+<td>On, and <strong>start at system startup</strong></td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li>Finish. MySQL now runs by itself every time Windows starts.</li>
+</ol>
+<p><strong>Only for stores with more than one computer:</strong></p>
+<ul>
+<li>Give the database computer a fixed address: in your router, reserve its IP address (for example <code>192.168.1.10</code>).</li>
+<li>Set its network to <strong>Private</strong> in Windows (Settings &gt; Network and internet).</li>
+<li>If you did not open the firewall in the configurator, open PowerShell as administrator and run:</li>
+</ul>
+<pre><code>New-NetFirewallRule -DisplayName &quot;SmePos database&quot; -Direction Inbound -Protocol TCP -LocalPort 3306 -Profile Private -Action Allow
+</code></pre>
+<ul>
+<li>Do not open port 3306 in the router to the internet. Nobody outside the store needs it.</li>
+<li>Turn off sleep on the database computer: Settings &gt; System &gt; Power.</li>
+</ul>
+<h2 id="5-install-smepos-on-the-first-computer">5. Install SmePos on the first computer</h2>
+<ol>
+<li>Make the folder <code>C:\SmePos</code> and put <code>SmePos.exe</code> in it. Do not run it from Downloads, from a USB drive or from a network folder.</li>
+<li>Open it. If Windows says &quot;Windows protected your PC&quot;, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+<li><strong>Database.</strong> Keep <strong>First computer of this store</strong>.
+<ul>
+<li>Server address: <code>localhost</code> when MySQL is on this computer, otherwise the address of the database computer.</li>
+<li>Port <code>3306</code>, username <code>root</code>, and the root password from step 4.</li>
+<li>Keep <strong>Create the database and a secure app account for me</strong> checked. SmePos makes its own database and a limited account. The root password is not saved.</li>
+<li>Click <strong>Test connection</strong>, then <strong>Save and continue</strong>.</li>
+</ul>
+</li>
+<li><strong>Business.</strong> Type the registered name of the business, choose the type, and make the administrator account.</li>
+<li><strong>License.</strong> Click <strong>Copy both</strong> and send the two codes to your SmePos seller. Choose the <code>.lic</code> file you get back and click <strong>Activate</strong>.</li>
+<li>Sign in and open <strong>Settings</strong>: address, TIN, VAT, logo, printer, backup.</li>
+</ol>
+<p>Make a shortcut on the desktop. To open SmePos by itself with Windows, press <code>Windows + R</code>, type <code>shell:startup</code>, and put a copy of the shortcut in the folder that opens.</p>
+<h2 id="6-add-more-computers">6. Add more computers</h2>
+<p>No MySQL password is needed for this.</p>
+<p><strong>On the first computer</strong>, signed in as administrator:</p>
+<ol>
+<li>Open <strong>Settings &gt; License and about</strong> and click <strong>Add a computer…</strong>.</li>
+<li>Check the address of the database computer, then click <strong>Make the code</strong>.</li>
+<li>Copy the code, or save it to a USB drive. Tell the PIN to the person at the new computer. Both are good for one day.</li>
+</ol>
+<p><strong>On the new computer:</strong></p>
+<ol>
+<li>Put <code>SmePos.exe</code> in <code>C:\SmePos</code> and open it.</li>
+<li>Choose <strong>Another computer of this store</strong>.</li>
+<li>Paste the code or choose the file, type the PIN, and give the computer a name such as <code>Counter 2</code>.</li>
+<li>Click <strong>Save and continue</strong>, then sign in with an account of the store.</li>
+</ol>
+<p>Your license must have a free place. See how many are used and which are on now in <strong>Settings &gt; License and about</strong>. If your license lists computers by Machine ID, send the Machine ID of the new one to your seller first.</p>
+<p><strong>Computers made by copying a disk</strong> have the same Machine ID, and SmePos lets only one of them run. Prepare such copies with Windows <code>sysprep /generalize</code>, or install Windows fresh.</p>
+<h2 id="7-receipt-printer-drawer-and-scanner">7. Receipt printer, drawer and scanner</h2>
+<p><strong>Printer</strong></p>
+<ol>
+<li>Install the maker's driver and print a Windows test page.</li>
+<li>In SmePos open <strong>Settings &gt; This PC</strong> and choose the printer.</li>
+<li>Width: <code>32</code> for 58 mm paper, <code>42</code> or <code>48</code> for 80 mm paper. If lines break in the wrong place, choose a smaller number.</li>
+</ol>
+<p>Any thermal printer that understands ESC/POS commands works. For a printer without its own driver, add it in Windows as <strong>Generic / Text Only</strong> on its USB port.</p>
+<p><strong>Cash drawer:</strong> plug it into the printer with the drawer cable, choose <strong>To the receipt printer (most common)</strong>, and click <strong>Test drawer</strong>. If it does not open, try the other signals, or type the codes from the manual of the printer.</p>
+<p><strong>Barcode scanner:</strong> any USB scanner that types like a keyboard works. Set it to send <strong>Enter</strong> after each code (the manual has a barcode for this setting).</p>
+<h2 id="8-backup">8. Backup</h2>
+<p>In <strong>Settings &gt; Backup</strong>, on one computer, better not the database computer:</p>
+<ul>
+<li>Turn on <strong>Back up automatically</strong> and choose a time after closing, for example <code>21:30</code>.</li>
+<li>Choose a folder on <strong>another disk</strong>: a USB drive or a folder of another computer.</li>
+<li>Type a <strong>backup password</strong> and keep it on paper in a safe place. Without it nobody can open the backup, also not the maker of SmePos.</li>
+<li>Click <strong>Back up now</strong> once and check that the file appears.</li>
+</ul>
+<p>Try a restore once on a spare computer before you need it. A backup that was never tried is only a hope.</p>
+<h2 id="9-updates">9. Updates</h2>
+<p>SmePos looks for a new version every six hours. An administrator sees a message and clicks <strong>Update now</strong>. The program checks the signature of the file, makes a backup of the database, and goes back to the old version by itself when the new one does not start.</p>
+<p>With several computers, update them one after the other on the same day. Computers with the older version can go on selling meanwhile.</p>
+<p>Without internet: download <code>SmePos.exe</code> on another computer, exit SmePos, and replace the file in <code>C:\SmePos</code>.</p>
+<h2 id="10-stores-with-many-computers">10. Stores with many computers</h2>
+<table>
+<thead>
+<tr>
+<th>Number of computers</th>
+<th>Advice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>up to 10</td>
+<td>The normal installation is enough</td>
+</tr>
+<tr>
+<td>10 to 50</td>
+<td>Database on its own computer with an SSD, 16 GB memory, cable network</td>
+</tr>
+<tr>
+<td>more than 50</td>
+<td>32 GB memory, NVMe disk, a managed switch, and somebody who watches the server. Try it with your real number of tills before opening day</td>
+</tr>
+</tbody>
+</table>
+<p>In <code>my.ini</code> of the database computer (usually <code>C:\ProgramData\MySQL\MySQL Server 8.4\my.ini</code>), then restart the MySQL service:</p>
+<pre><code>[mysqld]
+innodb_buffer_pool_size = 8G      # about half of the memory of a server that does nothing else
+max_connections = 2000            # about 10 for every computer, never less than 200
+</code></pre>
+<p>SmePos raises <code>max_connections</code> by itself when the first computer was set up with the root account.</p>
+<p>Redis is optional. With it, price changes appear on other tills at once instead of within 15 seconds. Most stores do not need it.</p>
+<h2 id="11-files-and-folders">11. Files and folders</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Program</td>
+<td>The folder where you put <code>SmePos.exe</code></td>
+</tr>
+<tr>
+<td>Settings of this computer, sales waiting to be sent</td>
+<td><code>C:\ProgramData\SmePos</code></td>
+</tr>
+<tr>
+<td>Logs</td>
+<td><code>C:\ProgramData\SmePos\logs</code>, 30 days</td>
+</tr>
+<tr>
+<td>Problem reports</td>
+<td><code>C:\ProgramData\SmePos\crashes</code>, also in Settings &gt; Problem reports</td>
+</tr>
+<tr>
+<td>Backups before an update</td>
+<td><code>C:\ProgramData\SmePos\backups</code></td>
+</tr>
+<tr>
+<td>All data of the store</td>
+<td>MySQL, database <code>smepos</code></td>
+</tr>
+</tbody>
+</table>
+<p>Never delete <code>C:\ProgramData\SmePos</code> while the top of the screen shows sales that are waiting to sync: they are only there.</p>
+<p>The database password in that folder is encrypted for this computer. Copying the folder to another computer does not work; use a join code.</p>
+<h2 id="12-move-to-a-new-computer">12. Move to a new computer</h2>
+<p><strong>A till breaks or is replaced:</strong> install SmePos on the new one with a join code and sign in as administrator. When the license is full, SmePos asks which computer it replaces. If your license lists computers by Machine ID, get a new license file first. If the old one still starts, let it send its waiting sales first.</p>
+<p><strong>The database computer is replaced:</strong></p>
+<ol>
+<li>Close SmePos everywhere and click <strong>Back up now</strong> on one computer.</li>
+<li>Install MySQL and SmePos on the new computer. SmePos asks for a license because the new database is still empty: send both codes to your seller and ask for a <strong>short license for a move</strong>.</li>
+<li>Restore the backup in <strong>Settings &gt; Backup</strong>, then restart SmePos. Your own license comes back with it.</li>
+<li>Give it the same IP address as the old one, and connect every till again with a join code.</li>
+</ol>
+<h2 id="13-solve-problems">13. Solve problems</h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;Wrong username or password for the database server&quot;</td>
+<td>Check the root password from the MySQL setup. Try it in MySQL Workbench</td>
+</tr>
+<tr>
+<td>The first computer connects, others do not</td>
+<td>Is the database computer on? Same network? Set to Private? Port 3306 open in its firewall? On the new computer try in PowerShell: <code>Test-NetConnection 192.168.1.10 -Port 3306</code></td>
+</tr>
+<tr>
+<td>&quot;The code is right, but this computer cannot reach the database PC&quot;</td>
+<td>The same as above, and check the address you typed when you made the code</td>
+</tr>
+<tr>
+<td>&quot;This license is for … computers&quot;</td>
+<td>Remove a computer you no longer use in Settings &gt; License and about, or ask your seller for more</td>
+</tr>
+<tr>
+<td>&quot;… is already running on another computer&quot;</td>
+<td>Two computers have a copied Windows. See section 6</td>
+</tr>
+<tr>
+<td>SmePos shows <strong>Offline</strong></td>
+<td>The till cannot reach the database. Selling goes on. Check the database computer and the cable</td>
+</tr>
+<tr>
+<td>Nothing prints</td>
+<td>Print a Windows test page. If that works, choose the printer again in Settings &gt; This PC</td>
+</tr>
+<tr>
+<td>The receipt shows strange letters</td>
+<td>Choose the maker's driver, or Generic / Text Only</td>
+</tr>
+<tr>
+<td>The clock message</td>
+<td>Set the right date and time zone in Windows, with <strong>Set time automatically</strong> on</td>
+</tr>
+<tr>
+<td>An antivirus removes SmePos</td>
+<td>Put <code>SmePos.exe</code> from the official page in its list of allowed programs</td>
+</tr>
+</tbody>
+</table>
+<p>For help, send the newest report from <strong>Settings &gt; Problem reports</strong> to your SmePos seller. Never send the backup password, the root password or PINs.</p>
+<h2 id="14-checklist-before-opening-day">14. Checklist before opening day</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input disabled="disabled" type="checkbox" /> Every till can sign in and has its own name</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox" /> Business name, address, TIN and VAT are right on a test invoice</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox" /> The receipt prints, is cut, and the drawer opens</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox" /> The scanner finds a product</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox" /> Every cashier has an own account; nobody uses the administrator account to sell</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox" /> Supervisors have set their PIN</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox" /> A backup was made to another disk and opened once</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox" /> Pull the network cable of one till, sell something, plug it in again: the sale arrives</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox" /> Test sales are voided before the first real day</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox" /> You asked your RDO what the BIR needs before you use SmePos for official invoices</li>
+</ul>
+</article>
+  </main>
+</div>
+<footer class="foot">
+  <a class="brand" href="../../index.html">SmePos</a>
+  <p class="links"><a href="../../docs/guide/index.html">User Guide</a><a href="../../docs/setup/index.html">Installation</a><a href="https://github.com/nrldcm/sme-pos/releases/latest">Download</a><a href="../../index.html#contact">Contact us</a></p>
+  <p>&copy; 2026 Norell Mantilla (NRLDCM&trade;). All rights reserved.</p>
+  <p class="dev">Developed by: Norell Mantilla</p>
+</footer>
+</div>
+</body>
+</html>
