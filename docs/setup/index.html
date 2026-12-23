@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="SmePos is a point of sale for small shops, restaurants and pharmacies in the Philippines. Works offline. Prints invoices and helps prepare BIR reports.">
-<title>SmePos Installation and Setup</title>
+<meta name="description" content="My Store is a point of sale for small shops, restaurants and pharmacies in the Philippines. Works offline. Prints invoices and helps prepare BIR reports.">
+<title>My Store Installation and Setup</title>
 <link rel="preload" href="../../fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../site.css">
 <script src="../../site.js" defer></script>
@@ -14,7 +14,7 @@
 <body class="docs">
 <div class="sheet">
 <header class="top">
-  <a class="brand" href="../../index.html">SmePos</a>
+  <a class="brand" href="../../index.html">My Store</a>
   <nav class="main" aria-label="Main">
     <a href="../../index.html#features">Features</a>
     <a href="../../index.html#plans">Plans</a>
@@ -26,11 +26,11 @@
   <button id="menu" type="button" aria-label="Open the menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 <div class="shell">
-  <aside id="side" class="side"><nav aria-label="Contents"><ul><li><a href="#1-which-setup-fits-you">1. Which setup fits you</a></li><li><a href="#2-downloads">2. Downloads</a></li><li><a href="#3-before-you-start">3. Before you start</a></li><li><a href="#4-install-and-secure-mysql">4. Install and secure MySQL</a><ul><li><a href="#41-what-the-database-must-be">4.1 What the database must be</a></li><li><a href="#42-install">4.2 Install</a></li><li><a href="#43-secure-it">4.3 Secure it</a></li><li><a href="#44-settings-for-the-size-of-your-store">4.4 Settings for the size of your store</a></li><li><a href="#45-where-the-data-lives">4.5 Where the data lives</a></li></ul></li><li><a href="#5-set-up-the-first-computer">5. Set up the first computer</a></li><li><a href="#6-one-computer-only-no-store-server">6. One computer only: no store server</a></li><li><a href="#7-database-accounts-least-privilege">7. Database accounts: least privilege</a><ul><li><a href="#71-why-several-accounts">7.1 Why several accounts</a></li><li><a href="#72-what-not-to-do">7.2 What not to do</a></li><li><a href="#73-make-the-server-accounts">7.3 Make the server accounts</a></li><li><a href="#74-check-the-rights">7.4 Check the rights</a></li><li><a href="#75-rotate-a-password">7.5 Rotate a password</a></li></ul></li><li><a href="#8-install-the-store-server">8. Install the store server</a><ul><li><a href="#81-what-the-script-does-and-which-account-it-uses">8.1 What the script does and which account it uses</a></li><li><a href="#82-look-before-you-run">8.2 Look before you run</a></li><li><a href="#83-run-it">8.3 Run it</a></li><li><a href="#84-the-certificate-and-its-thumbprint">8.4 The certificate and its thumbprint</a></li><li><a href="#85-the-port-and-the-firewall">8.5 The port and the firewall</a></li><li><a href="#86-check-it">8.6 Check it</a></li><li><a href="#87-start-stop-logs">8.7 Start, stop, logs</a></li><li><a href="#88-remove-it">8.8 Remove it</a></li><li><a href="#89-settings-for-a-bigger-store-optional">8.9 Settings for a bigger store (optional)</a></li></ul></li><li><a href="#9-app-users-and-roles">9. App users and roles</a><ul><li><a href="#91-where">9.1 Where</a></li><li><a href="#92-create-a-user">9.2 Create a user</a></li><li><a href="#93-pins">9.3 PINs</a></li><li><a href="#94-lockouts">9.4 Lockouts</a></li><li><a href="#95-the-built-in-roles">9.5 The built-in roles</a></li><li><a href="#96-roles-of-your-own-give-a-person-only-the-access-they-need">9.6 Roles of your own: give a person only the access they need</a></li></ul></li><li><a href="#10-add-tills-and-other-computers">10. Add tills and other computers</a><ul><li><a href="#101-with-the-store-server-another-computer-store-server">10.1 With the store server: Another computer (store server)</a></li><li><a href="#102-without-the-store-server-another-computer-code">10.2 Without the store server: Another computer (code)</a></li><li><a href="#103-replace-a-broken-till">10.3 Replace a broken till</a></li></ul></li><li><a href="#11-move-an-existing-store-to-the-store-server">11. Move an existing store to the store server</a></li><li><a href="#12-receipt-printer-drawer-and-scanner">12. Receipt printer, drawer and scanner</a></li><li><a href="#13-backup-and-restore">13. Backup and restore</a><ul><li><a href="#131-what-to-back-up">13.1 What to back up</a></li><li><a href="#132-automatic-backup">13.2 Automatic backup</a></li><li><a href="#133-where-to-keep-copies">13.3 Where to keep copies</a></li><li><a href="#134-the-servers-keys-the-recovery-bundle">13.4 The server&#39;s keys: the recovery bundle</a></li><li><a href="#135-a-second-backup-with-mysqls-own-tool-optional">13.5 A second backup with MySQL&#39;s own tool (optional)</a></li><li><a href="#136-restore-and-try-it-once-the-drill">13.6 Restore, and try it once (the drill)</a></li><li><a href="#137-replace-the-server-pc-a-lost-broken-or-old-server">13.7 Replace the server PC (a lost, broken or old server)</a></li></ul></li><li><a href="#14-read-replica-optional">14. Read replica (optional)</a><ul><li><a href="#141-what-it-is-for">14.1 What it is for</a></li><li><a href="#142-what-you-need">14.2 What you need</a></li><li><a href="#143-set-up-the-primary">14.3 Set up the primary</a></li><li><a href="#144-set-up-the-replica">14.4 Set up the replica</a></li><li><a href="#145-check-the-lag">14.5 Check the lag</a></li><li><a href="#146-tell-the-store-server">14.6 Tell the store server</a></li></ul></li><li><a href="#15-secure-the-server-pc">15. Secure the server PC</a><ul><li><a href="#151-windows-accounts">15.1 Windows accounts</a></li><li><a href="#152-lock-the-smepos-settings-folder">15.2 Lock the SmePos settings folder</a></li><li><a href="#153-encrypt-the-disk">15.3 Encrypt the disk</a></li><li><a href="#154-ports-who-may-connect">15.4 Ports: who may connect</a></li><li><a href="#155-windows-update-antivirus-and-screen-lock">15.5 Windows Update, antivirus and screen lock</a></li><li><a href="#156-keep-the-server-pc-clean">15.6 Keep the server PC clean</a></li><li><a href="#157-passwords-and-where-to-keep-them">15.7 Passwords and where to keep them</a></li><li><a href="#158-time-power-and-safe-shutdown">15.8 Time, power and safe shutdown</a></li><li><a href="#159-when-a-person-with-access-leaves">15.9 When a person with access leaves</a></li></ul></li><li><a href="#16-updates">16. Updates</a></li><li><a href="#17-data-growth-and-retention-optional">17. Data growth and retention (optional)</a></li><li><a href="#18-head-office-server-enterprise">18. Head office server (Enterprise)</a><ul><li><a href="#181-what-you-need">18.1 What you need</a></li><li><a href="#182-install">18.2 Install</a></li><li><a href="#183-connect-the-branches">18.3 Connect the branches</a></li><li><a href="#184-other-things-to-set">18.4 Other things to set</a></li></ul></li><li><a href="#19-the-connection-to-your-seller">19. The connection to your seller</a></li><li><a href="#20-files-and-folders">20. Files and folders</a></li><li><a href="#21-replace-or-move-a-computer">21. Replace or move a computer</a></li><li><a href="#22-solve-problems">22. Solve problems</a></li><li><a href="#23-go-live-checklist">23. Go-live checklist</a></li><li><a href="#24-join-codes-protected-folders-and-database-account-hosts">24. Join codes, protected folders and database account hosts</a><ul><li><a href="#241-the-join-code-a-new-computer-joins-the-store-server">24.1 The join code (a new computer joins the store server)</a></li><li><a href="#242-the-folder-that-holds-this-computers-secrets">24.2 The folder that holds this computer&#39;s secrets</a></li><li><a href="#243-database-account-hosts-and-names">24.3 Database account hosts and names</a></li><li><a href="#244-the-security-tab-limits-you-can-set">24.4 The Security tab: limits you can set</a></li><li><a href="#245-after-a-restore-the-restore-record">24.5 After a restore: the restore record</a></li><li><a href="#246-if-you-already-have-smepos-installed-an-update-from-an-earlier-version">24.6 If you already have SmePos installed (an update from an earlier version)</a></li></ul></li></ul></nav></aside>
+  <aside id="side" class="side"><nav aria-label="Contents"><ul><li><a href="#1-which-setup-fits-you">1. Which setup fits you</a></li><li><a href="#2-downloads">2. Downloads</a></li><li><a href="#3-before-you-start">3. Before you start</a></li><li><a href="#4-install-and-secure-mysql">4. Install and secure MySQL</a><ul><li><a href="#41-what-the-database-must-be">4.1 What the database must be</a></li><li><a href="#42-install">4.2 Install</a></li><li><a href="#43-secure-it">4.3 Secure it</a></li><li><a href="#44-settings-for-the-size-of-your-store">4.4 Settings for the size of your store</a></li><li><a href="#45-where-the-data-lives">4.5 Where the data lives</a></li></ul></li><li><a href="#5-set-up-the-first-computer">5. Set up the first computer</a></li><li><a href="#6-one-computer-only-no-store-server">6. One computer only: no store server</a></li><li><a href="#7-database-accounts-least-privilege">7. Database accounts: least privilege</a><ul><li><a href="#71-why-several-accounts">7.1 Why several accounts</a></li><li><a href="#72-what-not-to-do">7.2 What not to do</a></li><li><a href="#73-make-the-server-accounts">7.3 Make the server accounts</a></li><li><a href="#74-check-the-rights">7.4 Check the rights</a></li><li><a href="#75-rotate-a-password">7.5 Rotate a password</a></li></ul></li><li><a href="#8-install-the-store-server">8. Install the store server</a><ul><li><a href="#81-what-the-script-does-and-which-account-it-uses">8.1 What the script does and which account it uses</a></li><li><a href="#82-look-before-you-run">8.2 Look before you run</a></li><li><a href="#83-run-it">8.3 Run it</a></li><li><a href="#84-the-certificate-and-its-thumbprint">8.4 The certificate and its thumbprint</a></li><li><a href="#85-the-port-and-the-firewall">8.5 The port and the firewall</a></li><li><a href="#86-check-it">8.6 Check it</a></li><li><a href="#87-start-stop-logs">8.7 Start, stop, logs</a></li><li><a href="#88-remove-it">8.8 Remove it</a></li><li><a href="#89-settings-for-a-bigger-store-optional">8.9 Settings for a bigger store (optional)</a></li></ul></li><li><a href="#9-app-users-and-roles">9. App users and roles</a><ul><li><a href="#91-where">9.1 Where</a></li><li><a href="#92-create-a-user">9.2 Create a user</a></li><li><a href="#93-pins">9.3 PINs</a></li><li><a href="#94-lockouts">9.4 Lockouts</a></li><li><a href="#95-the-built-in-roles">9.5 The built-in roles</a></li><li><a href="#96-roles-of-your-own-give-a-person-only-the-access-they-need">9.6 Roles of your own: give a person only the access they need</a></li></ul></li><li><a href="#10-add-tills-and-other-computers">10. Add tills and other computers</a><ul><li><a href="#101-with-the-store-server-another-computer-store-server">10.1 With the store server: Another computer (store server)</a></li><li><a href="#102-without-the-store-server-another-computer-code">10.2 Without the store server: Another computer (code)</a></li><li><a href="#103-replace-a-broken-till">10.3 Replace a broken till</a></li></ul></li><li><a href="#11-move-an-existing-store-to-the-store-server">11. Move an existing store to the store server</a></li><li><a href="#12-receipt-printer-drawer-and-scanner">12. Receipt printer, drawer and scanner</a></li><li><a href="#13-backup-and-restore">13. Backup and restore</a><ul><li><a href="#131-what-to-back-up">13.1 What to back up</a></li><li><a href="#132-automatic-backup">13.2 Automatic backup</a></li><li><a href="#133-where-to-keep-copies">13.3 Where to keep copies</a></li><li><a href="#134-the-servers-keys-the-recovery-bundle">13.4 The server&#39;s keys: the recovery bundle</a></li><li><a href="#135-a-second-backup-with-mysqls-own-tool-optional">13.5 A second backup with MySQL&#39;s own tool (optional)</a></li><li><a href="#136-restore-and-try-it-once-the-drill">13.6 Restore, and try it once (the drill)</a></li><li><a href="#137-replace-the-server-pc-a-lost-broken-or-old-server">13.7 Replace the server PC (a lost, broken or old server)</a></li></ul></li><li><a href="#14-read-replica-optional">14. Read replica (optional)</a><ul><li><a href="#141-what-it-is-for">14.1 What it is for</a></li><li><a href="#142-what-you-need">14.2 What you need</a></li><li><a href="#143-set-up-the-primary">14.3 Set up the primary</a></li><li><a href="#144-set-up-the-replica">14.4 Set up the replica</a></li><li><a href="#145-check-the-lag">14.5 Check the lag</a></li><li><a href="#146-tell-the-store-server">14.6 Tell the store server</a></li></ul></li><li><a href="#15-secure-the-server-pc">15. Secure the server PC</a><ul><li><a href="#151-windows-accounts">15.1 Windows accounts</a></li><li><a href="#152-lock-the-my-store-settings-folder">15.2 Lock the My Store settings folder</a></li><li><a href="#153-encrypt-the-disk">15.3 Encrypt the disk</a></li><li><a href="#154-ports-who-may-connect">15.4 Ports: who may connect</a></li><li><a href="#155-windows-update-antivirus-and-screen-lock">15.5 Windows Update, antivirus and screen lock</a></li><li><a href="#156-keep-the-server-pc-clean">15.6 Keep the server PC clean</a></li><li><a href="#157-passwords-and-where-to-keep-them">15.7 Passwords and where to keep them</a></li><li><a href="#158-time-power-and-safe-shutdown">15.8 Time, power and safe shutdown</a></li><li><a href="#159-when-a-person-with-access-leaves">15.9 When a person with access leaves</a></li></ul></li><li><a href="#16-updates">16. Updates</a></li><li><a href="#17-data-growth-and-retention-optional">17. Data growth and retention (optional)</a></li><li><a href="#18-head-office-server-enterprise">18. Head office server (Enterprise)</a><ul><li><a href="#181-what-you-need">18.1 What you need</a></li><li><a href="#182-install">18.2 Install</a></li><li><a href="#183-connect-the-branches">18.3 Connect the branches</a></li><li><a href="#184-other-things-to-set">18.4 Other things to set</a></li></ul></li><li><a href="#19-the-connection-to-your-seller">19. The connection to your seller</a></li><li><a href="#20-files-and-folders">20. Files and folders</a></li><li><a href="#21-replace-or-move-a-computer">21. Replace or move a computer</a></li><li><a href="#22-solve-problems">22. Solve problems</a></li><li><a href="#23-go-live-checklist">23. Go-live checklist</a></li><li><a href="#24-join-codes-protected-folders-and-database-account-hosts">24. Join codes, protected folders and database account hosts</a><ul><li><a href="#241-the-join-code-a-new-computer-joins-the-store-server">24.1 The join code (a new computer joins the store server)</a></li><li><a href="#242-the-folder-that-holds-this-computers-secrets">24.2 The folder that holds this computer&#39;s secrets</a></li><li><a href="#243-database-account-hosts-and-names">24.3 Database account hosts and names</a></li><li><a href="#244-the-security-tab-limits-you-can-set">24.4 The Security tab: limits you can set</a></li><li><a href="#245-after-a-restore-the-restore-record">24.5 After a restore: the restore record</a></li><li><a href="#246-if-you-already-have-my-store-installed-an-update-from-an-earlier-version">24.6 If you already have My Store installed (an update from an earlier version)</a></li></ul></li></ul></nav></aside>
   <main id="main">
 <div class="tools"><input id="q" type="search" placeholder="Search this guide" aria-label="Search this guide" autocomplete="off"><button id="print" type="button" class="btn ghost">Print or save as PDF</button></div><p id="none" hidden>Nothing found. Try another word.</p><article id="manual"><h1 id="installation-and-setup">Installation and Setup</h1>
-<p>For the person who installs SmePos: the owner's technician, an IT person, or an owner who knows Windows well. You do not need to be a database expert. Follow the numbered steps in order and you can set up a store from zero.</p>
-<p>It covers a store with one computer, a store with several computers and a store server, a larger store with a read replica, and the head office server of a chain. How to use SmePos in the store is in the <a href="https://nrldcm.github.io/sme-pos/docs/guide/">User Guide</a>.</p>
+<p>For the person who installs My Store: the owner's technician, an IT person, or an owner who knows Windows well. You do not need to be a database expert. Follow the numbered steps in order and you can set up a store from zero.</p>
+<p>It covers a store with one computer, a store with several computers and a store server, a larger store with a read replica, and the head office server of a chain. How to use My Store in the store is in the <a href="https://nrldcm.github.io/sme-pos/docs/guide/">User Guide</a>.</p>
 <h2 id="contents">Contents</h2>
 <ol>
 <li><a href="#1-which-setup-fits-you">Which setup fits you</a></li>
@@ -186,12 +186,12 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>SmePos</strong> (<code>SmePos.exe</code>)</td>
+<td><strong>My Store</strong> (<code>SmePos.exe</code>)</td>
 <td><a href="https://github.com/nrldcm/sme-pos/releases/latest">Latest version</a></td>
 <td>Yes, on every computer</td>
 </tr>
 <tr>
-<td><strong>SmePos - Admin</strong> (<code>SmePos.Admin.exe</code>)</td>
+<td><strong>My Store - Admin</strong> (<code>SmePos.Admin.exe</code>)</td>
 <td>The same page</td>
 <td>Yes, on the computers where managers work. Put it in the same folder as <code>SmePos.exe</code></td>
 </tr>
@@ -217,12 +217,12 @@
 </tr>
 <tr>
 <td><strong>The store server package</strong> (<code>SmePos-StoreServer-&lt;version&gt;.zip</code>)</td>
-<td>From your SmePos seller</td>
+<td>From your My Store seller</td>
 <td>For stores that use the store server (section 8). It has <code>SmePos.Server.exe</code> and the scripts <code>install-server.ps1</code>, <code>update-server.ps1</code>, <code>renew-certificate.ps1</code>, <code>restore-server.ps1</code>, <code>export-server-keys.ps1</code>, <code>import-server-keys.ps1</code> and <code>uninstall-server.ps1</code>, with a short README</td>
 </tr>
 <tr>
 <td><strong>The Enterprise package</strong> (<code>SmePos-Enterprise-&lt;version&gt;.zip</code>)</td>
-<td>From your SmePos seller</td>
+<td>From your My Store seller</td>
 <td>Only for chains with an Enterprise license (section 18). It has <code>SmePos.Enterprise.exe</code>, the head office server, the scripts <code>install-headoffice.ps1</code>, <code>update-headoffice.ps1</code> and <code>uninstall-headoffice.ps1</code>, the license check file <code>license-check.pem</code> and a short README</td>
 </tr>
 <tr>
@@ -232,8 +232,8 @@
 </tr>
 </tbody>
 </table>
-<p><strong>You never need to install .NET.</strong> SmePos, SmePos - Admin, SmePos - Enterprise, the store server and the head office server each carry everything they need inside the program. Download every file only from the pages above (the maker's own website), never from another site. On the MySQL page you can click <strong>No thanks, just start my download</strong>; an Oracle account is not needed.</p>
-<p>Only download SmePos from the link above. To check that a file is complete and real, run this command and compare the result with the text in <code>SHA256SUMS.txt</code> on the same page:</p>
+<p><strong>You never need to install .NET.</strong> My Store, My Store - Admin, My Store - Enterprise, the store server and the head office server each carry everything they need inside the program. Download every file only from the pages above (the maker's own website), never from another site. On the MySQL page you can click <strong>No thanks, just start my download</strong>; an Oracle account is not needed.</p>
+<p>Only download My Store from the link above. To check that a file is complete and real, run this command and compare the result with the text in <code>SHA256SUMS.txt</code> on the same page:</p>
 <pre><code>certutil -hashfile SmePos.exe SHA256
 </code></pre>
 <h2 id="3-before-you-start">3. Before you start</h2>
@@ -253,7 +253,7 @@
 <h2 id="4-install-and-secure-mysql">4. Install and secure MySQL</h2>
 <p>Do this once, on the database computer (the server PC). MySQL keeps all the data of the store.</p>
 <h3 id="41-what-the-database-must-be">4.1 What the database must be</h3>
-<p>SmePos needs <strong>MySQL Community Server 8.0 or newer</strong>. Use <strong>8.4 LTS</strong>. It does <strong>not</strong> run on MySQL 5.x, and it is <strong>not</strong> tested on MariaDB.</p>
+<p>My Store needs <strong>MySQL Community Server 8.0 or newer</strong>. Use <strong>8.4 LTS</strong>. It does <strong>not</strong> run on MySQL 5.x, and it is <strong>not</strong> tested on MariaDB.</p>
 <table>
 <thead>
 <tr>
@@ -276,15 +276,15 @@
 </tr>
 <tr>
 <td>Character set</td>
-<td><code>utf8mb4</code>, so every name can hold any character, including ñ and emoji. SmePos creates its database this way</td>
+<td><code>utf8mb4</code>, so every name can hold any character, including ñ and emoji. My Store creates its database this way</td>
 </tr>
 <tr>
 <td>The store's database</td>
-<td><code>smepos</code>. SmePos creates it for you</td>
+<td><code>smepos</code>. My Store creates it for you</td>
 </tr>
 <tr>
 <td>Time zone</td>
-<td>You do not set one in MySQL. SmePos keeps times in UTC and uses the clock and time zone of Windows (the default store time zone is Asia/Manila). Keep Windows time right</td>
+<td>You do not set one in MySQL. My Store keeps times in UTC and uses the clock and time zone of Windows (the default store time zone is Asia/Manila). Keep Windows time right</td>
 </tr>
 </tbody>
 </table>
@@ -315,7 +315,7 @@
 </tr>
 <tr>
 <td>X Protocol</td>
-<td><strong>Off</strong> (SmePos does not use it)</td>
+<td><strong>Off</strong> (My Store does not use it)</td>
 </tr>
 <tr>
 <td>Authentication</td>
@@ -327,7 +327,7 @@
 </tr>
 <tr>
 <td>Add a user account</td>
-<td>Do not add one. SmePos makes its own accounts</td>
+<td>Do not add one. My Store makes its own accounts</td>
 </tr>
 <tr>
 <td>Windows service</td>
@@ -371,8 +371,8 @@ binlog_expire_logs_seconds = 604800
 <p>What they mean:</p>
 <ul>
 <li><code>bind-address = 127.0.0.1</code>: MySQL listens only on this PC. Nobody on the network can even try to reach it. This is the setting that matters most for a store with the store server. (With a read replica you add the address of the server PC, see section 14. With the older direct way of section 10 you must leave this line out.)</li>
-<li><code>mysqlx = OFF</code>: turns off a second port (33060) that SmePos does not use.</li>
-<li><code>character-set-server</code>, <code>collation-server</code>: the same as the database SmePos creates.</li>
+<li><code>mysqlx = OFF</code>: turns off a second port (33060) that My Store does not use.</li>
+<li><code>character-set-server</code>, <code>collation-server</code>: the same as the database My Store creates.</li>
 <li><code>innodb_buffer_pool_size</code>: the memory MySQL uses to keep data. About half of the memory when the PC only runs the server, about a quarter when people also sell on it. The values for bigger stores are in the table in 4.4.</li>
 <li><code>binlog_expire_logs_seconds = 604800</code>: MySQL 8 writes a log of changes and keeps it 30 days. 7 days is enough and saves disk. (A restore uses your backups, not this log.)</li>
 </ul>
@@ -425,22 +425,22 @@ Get-NetFirewallPortFilter -Protocol TCP | Where-Object LocalPort -eq 3306 | Get-
 </tr>
 </tbody>
 </table>
-<p><code>max_connections</code> is how many connections MySQL accepts at once. SmePos already raises it to <strong>2000</strong> when the first computer is set up with the root account, so you can normally leave it. If it was not raised (check with <code>SELECT @@GLOBAL.max_connections;</code> in the client), set it so that it survives a restart:</p>
+<p><code>max_connections</code> is how many connections MySQL accepts at once. My Store already raises it to <strong>2000</strong> when the first computer is set up with the root account, so you can normally leave it. If it was not raised (check with <code>SELECT @@GLOBAL.max_connections;</code> in the client), set it so that it survives a restart:</p>
 <pre><code class="language-sql">SET PERSIST max_connections = 300;
 </code></pre>
 <p>Do not put <code>max_connections</code> in <code>my.ini</code> as well: the persisted value wins. Redis is not used by the store server. Most stores do not need Redis at all.</p>
 <h3 id="45-where-the-data-lives">4.5 Where the data lives</h3>
-<p>The database files are in the <code>Data</code> folder next to <code>my.ini</code>, usually <code>C:\ProgramData\MySQL\MySQL Server 8.4\Data</code>. They are not made to be copied by hand while MySQL runs. Never delete or move that folder. Back up with SmePos (section 13), not by copying it.</p>
+<p>The database files are in the <code>Data</code> folder next to <code>my.ini</code>, usually <code>C:\ProgramData\MySQL\MySQL Server 8.4\Data</code>. They are not made to be copied by hand while MySQL runs. Never delete or move that folder. Back up with My Store (section 13), not by copying it.</p>
 <p>If the antivirus makes MySQL slow, you may exclude that <code>Data</code> folder from live scanning. Do this only if you see the slowness (section 15.8).</p>
 <h2 id="5-set-up-the-first-computer">5. Set up the first computer</h2>
 <p>Every setup starts here. This is the computer that creates the database, the first administrator and the license. For a store server, <strong>do it on the server PC</strong>.</p>
 <ol>
-<li>Make the folder <code>C:\SmePos</code> and put <strong>both programs</strong> in it: <code>SmePos.exe</code> (SmePos, for selling) and <code>SmePos.Admin.exe</code> (SmePos - Admin, for the manager). They must be in the <strong>same folder</strong>: the button <strong>Open SmePos - Admin</strong> in SmePos looks for the second program next to the first. Do not run them from Downloads, from a USB drive or from a network folder.</li>
-<li>Sign in to Windows with the account that will use SmePos every day on this PC (not a temporary one). SmePos keeps its settings per computer, and the first run makes the folder <code>C:\ProgramData\SmePos</code>.</li>
+<li>Make the folder <code>C:\SmePos</code> and put <strong>both programs</strong> in it: <code>SmePos.exe</code> (My Store, for selling) and <code>SmePos.Admin.exe</code> (My Store - Admin, for the manager). They must be in the <strong>same folder</strong>: the button <strong>Open My Store - Admin</strong> in My Store looks for the second program next to the first. Do not run them from Downloads, from a USB drive or from a network folder.</li>
+<li>Sign in to Windows with the account that will use My Store every day on this PC (not a temporary one). My Store keeps its settings per computer, and the first run makes the folder <code>C:\ProgramData\SmePos</code>.</li>
 <li>Open <code>SmePos.exe</code>. If Windows says &quot;Windows protected your PC&quot;, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
 <li>The first screen has <strong>three choices</strong>:</li>
 </ol>
-<p><img src="../../img/setup-choices.png" loading="lazy" alt="The three choices on the first screen of SmePos" /></p>
+<p><img src="../../img/setup-choices.png" loading="lazy" alt="The three choices on the first screen of My Store" /></p>
 <table>
 <thead>
 <tr>
@@ -476,10 +476,10 @@ Get-NetFirewallPortFilter -Protocol TCP | Where-Object LocalPort -eq 3306 | Get-
 </ul>
 </li>
 <li><strong>Business.</strong> Type the registered name of the business, choose the type, and make the administrator account (section 9.2 has the password rules). Click <strong>Create and continue</strong>.</li>
-<li><strong>License.</strong> SmePos contacts your seller only when you click <strong>Send and get my code</strong> (the screen lists what is sent: Installation ID, Machine ID, business name and SmePos version). Then send the <strong>Activation code</strong> and the <strong>Confirmation number</strong> to your SmePos seller and keep the window open: when they activate your request, the license arrives by itself. <strong>Stop waiting</strong> and <strong>Try again</strong> are on the same screen. No internet, or you prefer not to connect? Click <strong>I have a license file</strong>, send the <strong>Installation ID</strong> and <strong>Machine ID</strong> (<strong>Copy both</strong>), choose the <code>.lic</code> file you get back and click <strong>Activate</strong>.</li>
-<li>Click <strong>Start using SmePos</strong>. You should see the sign-in screen. Sign in with the administrator account.</li>
+<li><strong>License.</strong> My Store contacts your seller only when you click <strong>Send and get my code</strong> (the screen lists what is sent: Installation ID, Machine ID, business name and My Store version). Then send the <strong>Activation code</strong> and the <strong>Confirmation number</strong> to your My Store seller and keep the window open: when they activate your request, the license arrives by itself. <strong>Stop waiting</strong> and <strong>Try again</strong> are on the same screen. No internet, or you prefer not to connect? Click <strong>I have a license file</strong>, send the <strong>Installation ID</strong> and <strong>Machine ID</strong> (<strong>Copy both</strong>), choose the <code>.lic</code> file you get back and click <strong>Activate</strong>.</li>
+<li>Click <strong>Start using My Store</strong>. You should see the sign-in screen. Sign in with the administrator account.</li>
 </ol>
-<p>What SmePos does by itself in step 5:</p>
+<p>What My Store does by itself in step 5:</p>
 <ul>
 <li>It uses the root login once and does <strong>not</strong> save it.</li>
 <li>It creates the <code>smepos</code> database and a limited account <code>smepos_app</code> with a long random password. That account can use only the <code>smepos</code> database. It has no rights on other databases and none over the MySQL server itself. Its password is kept, encrypted for this PC, in <code>C:\ProgramData\SmePos\terminal.json</code>.</li>
@@ -487,33 +487,33 @@ Get-NetFirewallPortFilter -Protocol TCP | Where-Object LocalPort -eq 3306 | Get-
 </ul>
 <p>Afterwards:</p>
 <ol>
-<li>Click <strong>Open SmePos - Admin</strong> and open <strong>Settings</strong>: <strong>Business</strong> (store name, address, TIN, VAT, receipt header and footer), <strong>Logo and colors</strong>. In SmePos open <strong>This PC</strong> for the printer and the drawer (section 12).</li>
-<li>Make a shortcut on the desktop for each program. To open SmePos by itself with Windows, press <code>Windows + R</code>, type <code>shell:startup</code>, and put a copy of the shortcut in the folder that opens.</li>
+<li>Click <strong>Open My Store - Admin</strong> and open <strong>Settings</strong>: <strong>Business</strong> (store name, address, TIN, VAT, receipt header and footer), <strong>Logo and colors</strong>. In My Store open <strong>This PC</strong> for the printer and the drawer (section 12).</li>
+<li>Make a shortcut on the desktop for each program. To open My Store by itself with Windows, press <code>Windows + R</code>, type <code>shell:startup</code>, and put a copy of the shortcut in the folder that opens.</li>
 </ol>
 <h2 id="6-one-computer-only-no-store-server">6. One computer only: no store server</h2>
 <p>This is the whole setup of a one-PC store: section 4 (MySQL) and section 5 (first computer). Add section 12 (printer) and section 13 (backup). You do not install the store server.</p>
 <p><strong>What this setup protects, and what it does not.</strong> Say this to the owner plainly.</p>
 <ul>
-<li>SmePos keeps the database password of its limited account <code>smepos_app</code> in <code>C:\ProgramData\SmePos\terminal.json</code>, encrypted for this PC. The encryption is tied to the computer, not to the Windows user. A person who can sign in to Windows on this PC and knows how can read that file and open the database directly. They could change sales, stock or the audit trail without SmePos.</li>
+<li>My Store keeps the database password of its limited account <code>smepos_app</code> in <code>C:\ProgramData\SmePos\terminal.json</code>, encrypted for this PC. The encryption is tied to the computer, not to the Windows user. A person who can sign in to Windows on this PC and knows how can read that file and open the database directly. They could change sales, stock or the audit trail without My Store.</li>
 <li>The account <code>smepos_app</code> is limited to its own database, but inside it can change and delete rows, including the audit trail.</li>
 <li>So this setup fits <strong>an owner who runs the PC alone</strong>, or a store where every person who touches that PC is trusted. Use a Windows password on the PC, lock the screen when you walk away, and keep the PC where customers cannot reach it.</li>
 <li><strong>A store with staff should use the store server, even on one PC.</strong> The next part shows how.</li>
-<li><strong>SmePos reminds you.</strong> When this way is in use and the store has more than one user, or any user who is not an administrator, SmePos - Admin shows a plain message after sign-in: use the store server, even on this one PC. It does not force you. Choose <strong>I will use the store server</strong> (and follow this section) or <strong>Keep it as it is</strong>, and tick <strong>Do not show this again for this store</strong> if you do not want to be asked again. The choice is remembered for this store and written to the audit trail.</li>
+<li><strong>My Store reminds you.</strong> When this way is in use and the store has more than one user, or any user who is not an administrator, My Store - Admin shows a plain message after sign-in: use the store server, even on this one PC. It does not force you. Choose <strong>I will use the store server</strong> (and follow this section) or <strong>Keep it as it is</strong>, and tick <strong>Do not show this again for this store</strong> if you do not want to be asked again. The choice is remembered for this store and written to the audit trail.</li>
 <li><strong>Direct mode is for the owner who runs the PC alone.</strong> It is a supported way, not a hidden one, but the owner then accepts that anyone who can use the PC's Windows account can reach the database (see the first point).</li>
 </ul>
 <p><strong>One PC with the store server (a store with staff).</strong></p>
 <ol>
 <li>Do sections 4 and 5. Make a backup drive ready (section 13).</li>
 <li>Install the store server on the same PC (section 8). Use <code>-ListenAddress 127.0.0.1</code> so it listens on this PC only. Create the two server accounts (section 7).</li>
-<li>Set up a backup that does not need the database password in SmePos: the MySQL backup job of section 13.5. This is needed because the next step removes the database password from SmePos, and SmePos itself can then not back up.</li>
-<li>In SmePos - Admin on this PC open <strong>Settings &gt; License and about &gt; Store server...</strong>, use the address <code>https://localhost:5443</code>, the thumbprint from the install, <strong>Join this server</strong>, and tick <strong>Use the store server only</strong> (section 11).</li>
+<li>Set up a backup that does not need the database password in My Store: the MySQL backup job of section 13.5. This is needed because the next step removes the database password from My Store, and My Store itself can then not back up.</li>
+<li>In My Store - Admin on this PC open <strong>Settings &gt; License and about &gt; Store server...</strong>, use the address <code>https://localhost:5443</code>, the thumbprint from the install, <strong>Join this server</strong>, and tick <strong>Use the store server only</strong> (section 11).</li>
 <li>Restart both programs. Sign in. Sell one item and void it.</li>
 </ol>
-<p>The cashiers should sign in to Windows with an ordinary account, not an administrator account, and the administrator of SmePos should not be the person who sells.</p>
+<p>The cashiers should sign in to Windows with an ordinary account, not an administrator account, and the administrator of My Store should not be the person who sells.</p>
 <h2 id="7-database-accounts-least-privilege">7. Database accounts: least privilege</h2>
 <p>This part is for the installer. It explains the database accounts in plain words. The install script in section 8 makes them for you (7.3 says what it does).</p>
 <h3 id="71-why-several-accounts">7.1 Why several accounts</h3>
-<p>A database account that can do everything is dangerous if somebody gets its password. SmePos uses a different account for each job, and each has only the rights it needs.</p>
+<p>A database account that can do everything is dangerous if somebody gets its password. My Store uses a different account for each job, and each has only the rights it needs.</p>
 <table>
 <thead>
 <tr>
@@ -528,7 +528,7 @@ Get-NetFirewallPortFilter -Protocol TCP | Where-Object LocalPort -eq 3306 | Get-
 <td><strong><code>root</code></strong> (the MySQL administrator)</td>
 <td>You, by hand, when you install, rotate passwords or fix MySQL</td>
 <td>Everything</td>
-<td>It is <strong>never stored</strong> by SmePos. Used once, then put away. Never type it into the store server</td>
+<td>It is <strong>never stored</strong> by My Store. Used once, then put away. Never type it into the store server</td>
 </tr>
 <tr>
 <td><strong><code>smepos_server</code></strong> (the <strong>app</strong> account, with the store server)</td>
@@ -562,17 +562,17 @@ Get-NetFirewallPortFilter -Protocol TCP | Where-Object LocalPort -eq 3306 | Get-
 </tr>
 </tbody>
 </table>
-<p>How SmePos keeps these accounts:</p>
+<p>How My Store keeps these accounts:</p>
 <ul>
-<li>The root password is typed once and is not saved. Where SmePos asks for it, it is used for that step and forgotten.</li>
-<li>The app and upgrade accounts have long random passwords (32 characters). SmePos stores their connection strings <strong>protected for this PC</strong> in <code>C:\ProgramData\SmePos\server\terminal.json</code>. The password is never in a plain text file and never on a command line.</li>
+<li>The root password is typed once and is not saved. Where My Store asks for it, it is used for that step and forgotten.</li>
+<li>The app and upgrade accounts have long random passwords (32 characters). My Store stores their connection strings <strong>protected for this PC</strong> in <code>C:\ProgramData\SmePos\server\terminal.json</code>. The password is never in a plain text file and never on a command line.</li>
 <li>The install script asks for the root password hidden, hands it to the account step through the session only, and removes it from the session afterwards. It is never written to a file.</li>
 <li>The accounts are made for any host (<code>'smepos_server'@'%'</code>). That is why section 4.3 binds MySQL to this PC (<code>bind-address</code>) and why MySQL's port is never opened in the firewall. This is what keeps other computers from trying them.</li>
 </ul>
 <h3 id="72-what-not-to-do">7.2 What not to do</h3>
 <ul>
 <li>Do <strong>not</strong> give <code>smepos_server</code> all rights (<code>ALL PRIVILEGES</code>). It is the whole point that it cannot drop tables or change the audit trail.</li>
-<li>Do <strong>not</strong> use <code>root</code> for the store server, for SmePos, or for a backup job. Do not save the root password in any file.</li>
+<li>Do <strong>not</strong> use <code>root</code> for the store server, for My Store, or for a backup job. Do not save the root password in any file.</li>
 <li>Do <strong>not</strong> run the same account for the app and the upgrade. The server warns about it in the log, because then no rights can be taken away.</li>
 <li>Do <strong>not</strong> open MySQL's port to the network (section 15.4).</li>
 <li>Do <strong>not</strong> change grants by hand on <code>smepos_server</code>. The server re-issues its grants at each start, so a hand-made change is erased anyway.</li>
@@ -626,7 +626,7 @@ GRANT ALL PRIVILEGES ON `smepos`.* TO `smepos_migrate`@`%` WITH GRANT OPTION
 <ul>
 <li><strong>The two server accounts:</strong> in PowerShell as administrator, in the folder that has the scripts, run <code>.\install-server.ps1 -Reprovision</code>. It asks for the MySQL root password, stops the service, makes new random passwords for both accounts and stores them, runs the check and starts the service again. Tills are not affected: they never had these passwords.</li>
 <li><strong>The MySQL root password:</strong> log in as root and run <code>ALTER USER 'root'@'localhost' IDENTIFIED BY '&lt;your-new-password&gt;';</code>. Update your paper.</li>
-<li><strong>The direct account <code>smepos_app</code>:</strong> SmePos has no screen or command to rotate this password today. If it may have leaked, tell your seller; do not change it in MySQL by hand, because SmePos would then not be able to sign in to the database on that PC.</li>
+<li><strong>The direct account <code>smepos_app</code>:</strong> My Store has no screen or command to rotate this password today. If it may have leaked, tell your seller; do not change it in MySQL by hand, because My Store would then not be able to sign in to the database on that PC.</li>
 </ul>
 <h2 id="8-install-the-store-server">8. Install the store server</h2>
 <p>Do this once, on the server PC. You need to be a Windows administrator and to know the MySQL root password (once). MySQL (section 4) and the first computer (section 5) must already be done, so the database exists.</p>
@@ -666,7 +666,7 @@ GRANT ALL PRIVILEGES ON `smepos`.* TO `smepos_migrate`@`%` WITH GRANT OPTION
 <li>Checks that it runs as administrator, that your options are valid and that MySQL answers.</li>
 <li>Copies the server to <code>C:\Program Files\SmePos\Server</code>.</li>
 <li>Makes the data folder and locks it, <strong>before</strong> any secret is written to it (see 8.1).</li>
-<li>Makes a certificate for HTTPS and prints its <strong>thumbprint</strong> (see 8.4). Write the thumbprint down. If a valid SmePos certificate of this PC already exists, it is re-used, so the thumbprint does not change.</li>
+<li>Makes a certificate for HTTPS and prints its <strong>thumbprint</strong> (see 8.4). Write the thumbprint down. If a valid certificate of the store server already exists on this PC (its name is &quot;SmePos Server&quot; followed by the name of the PC), it is re-used, so the thumbprint does not change.</li>
 <li>Writes <code>appsettings.Production.json</code> (address, port, certificate, and &quot;refuse to start if the certificate is bad&quot;).</li>
 <li>Makes the database accounts with the root login and stores their connections protected (section 7.3). An install that already has its accounts keeps them.</li>
 <li>Runs <code>SmePos.Server.exe --check</code> (see 8.6). If the check fails the service is <strong>not</strong> installed.</li>
@@ -704,7 +704,7 @@ Remove-Item Env:\SmePosServer__DataDirectory
 <p>It makes a new certificate with the <strong>same name</strong>, gives the service the same access to its key, restarts the service and checks <code>/health</code> with the new certificate. It prints the <strong>new thumbprint</strong> in yellow. It keeps the old certificate, and if the service does not come up with the new one it deletes the new one and goes back to the old. It does not change <code>appsettings.Production.json</code> or the data folder. There is a short stop while the service restarts, and <strong>tills cannot connect from then until they have the new thumbprint</strong> (next point).</p>
 <p>When every computer works with the new thumbprint, delete the old certificate: <code>.\renew-certificate.ps1 -RemoveOld</code>.</p>
 <ul>
-<li><strong>What the tills must do when the thumbprint changes.</strong> Each computer needs the new thumbprint. It cannot reach the server until then. On each computer: in SmePos - Admin open <strong>Settings &gt; License and about &gt; Store server...</strong>, type the new thumbprint, click <strong>Test connection</strong>, then <strong>Save</strong>. If the till shows the start-up choices (&quot;Cannot reach the server&quot;), choose <strong>Server settings</strong> and do the same. Do this on every computer on the same day you renew.</li>
+<li><strong>What the tills must do when the thumbprint changes.</strong> Each computer needs the new thumbprint. It cannot reach the server until then. On each computer: in My Store - Admin open <strong>Settings &gt; License and about &gt; Store server...</strong>, type the new thumbprint, click <strong>Test connection</strong>, then <strong>Save</strong>. If the till shows the start-up choices (&quot;Cannot reach the server&quot;), choose <strong>Server settings</strong> and do the same. Do this on every computer on the same day you renew.</li>
 </ul>
 <h3 id="85-the-port-and-the-firewall">8.5 The port and the firewall</h3>
 <ul>
@@ -871,7 +871,7 @@ Remove-Item Env:\SmePosServer__DataDirectory
 <p>A setting that holds a password (the replica connection) is better given as a service environment variable than in this file. See 14.6.</p>
 <h2 id="9-app-users-and-roles">9. App users and roles</h2>
 <h3 id="91-where">9.1 Where</h3>
-<p>In SmePos - Admin open <strong>Users</strong>. You need an administrator account. The page has the list of users on the left and the card <strong>Roles</strong> on the right: the five built-in roles and the roles you make yourself.</p>
+<p>In My Store - Admin open <strong>Users</strong>. You need an administrator account. The page has the list of users on the left and the card <strong>Roles</strong> on the right: the five built-in roles and the roles you make yourself.</p>
 <p><img src="../../img/users.png" loading="lazy" alt="The Users page with the role rights card" /></p>
 <h3 id="92-create-a-user">9.2 Create a user</h3>
 <ol>
@@ -1334,7 +1334,7 @@ Remove-Item Env:\SmePosServer__DataDirectory
 <ul>
 <li><strong>Duplicate</strong> makes a copy of the role you chose, with its rights. Nobody moves to the copy.</li>
 <li><strong>Rename:</strong> change the <strong>Name</strong> (and <strong>Description</strong>) of one of your roles and click <strong>Save role</strong>. People who have it keep it.</li>
-<li><strong>Delete role</strong> works only for your own roles, and only when nobody has the role. If somebody has it, SmePos says how many people (&quot;2 users have the role ... Give them another role first.&quot;). Give those people another role first.</li>
+<li><strong>Delete role</strong> works only for your own roles, and only when nobody has the role. If somebody has it, My Store says how many people (&quot;2 users have the role ... Give them another role first.&quot;). Give those people another role first.</li>
 <li>The five built-in roles cannot be deleted or renamed. The <strong>Administrator</strong> role cannot lose a right, so a store cannot lock itself out, and there is always at least one active administrator.</li>
 </ul>
 <p><strong>When it takes effect</strong></p>
@@ -1349,7 +1349,7 @@ Remove-Item Env:\SmePosServer__DataDirectory
 <li><strong>+ New role</strong>, Name <code>Stock clerk</code>, Description <code>Receives deliveries and counts stock</code>, Start from <strong>Nothing (start empty)</strong>.</li>
 <li>Tick: <strong>See products and stock</strong>, <strong>Receive deliveries</strong>, <strong>Adjust stock</strong>, <strong>Print product labels</strong>. If your plan has the Multi-warehouse module, also <strong>Post a stock count</strong>.</li>
 <li><strong>Save role</strong>. The line <strong>This role can open:</strong> shows <code>Products, Inventory</code> (and <code>Warehouses</code> only if you gave a warehouse right).</li>
-<li>Edit the clerk's user and choose <strong>Stock clerk</strong>. The clerk opens SmePos - Admin and sees only those pages. They cannot sell, see supplier costs, see reports or open the Users page.</li>
+<li>Edit the clerk's user and choose <strong>Stock clerk</strong>. The clerk opens My Store - Admin and sees only those pages. They cannot sell, see supplier costs, see reports or open the Users page.</li>
 </ol>
 <p><strong>Example 2: a bookkeeper</strong> (reads the books and the supplier bills, changes nothing in selling)</p>
 <ol>
@@ -1370,14 +1370,14 @@ Remove-Item Env:\SmePosServer__DataDirectory
 <h3 id="101-with-the-store-server-another-computer-store-server">10.1 With the store server: Another computer (store server)</h3>
 <p>Use this for every computer that is not the server PC: tills, kitchen screens and the manager's computer.</p>
 <ol>
-<li>Put <code>SmePos.exe</code> (and <code>SmePos.Admin.exe</code>) in <code>C:\SmePos</code> and open SmePos.</li>
+<li>Put <code>SmePos.exe</code> (and <code>SmePos.Admin.exe</code>) in <code>C:\SmePos</code> and open My Store.</li>
 <li>On the first screen choose <strong>Another computer (store server)</strong>.</li>
 <li>Fill in:
 <ul>
 <li><strong>Server address</strong>: for example <code>https://192.168.1.10:5443</code>.</li>
 <li><strong>Certificate thumbprint (SHA-256)</strong>: the long code the install script printed (section 8.4).</li>
 <li><strong>Administrator username</strong> and <strong>Administrator password</strong>: an administrator of the store. They are used once to add this computer and are not saved.</li>
-<li><strong>Join code</strong>: a one-time code. Make it in SmePos - Admin on a computer that has already joined (<strong>Make a join code…</strong>), or on the server PC (section 24.1).</li>
+<li><strong>Join code</strong>: a one-time code. Make it in My Store - Admin on a computer that has already joined (<strong>Make a join code…</strong>), or on the server PC (section 24.1).</li>
 <li><strong>This computer's name</strong>, such as <code>Counter 2</code>.</li>
 </ul>
 </li>
@@ -1390,7 +1390,7 @@ Remove-Item Env:\SmePosServer__DataDirectory
 <p>No MySQL password is needed. This is the older way, for a store without the store server. MySQL's port must be open to the store network on the database PC (section 15.4) and <code>bind-address</code> must not be <code>127.0.0.1</code>.</p>
 <p><strong>On the first computer</strong>, signed in as administrator:</p>
 <ol>
-<li>In SmePos - Admin open <strong>Settings &gt; License and about</strong> and click <strong>Add a computer…</strong>.</li>
+<li>In My Store - Admin open <strong>Settings &gt; License and about</strong> and click <strong>Add a computer…</strong>.</li>
 <li>In <strong>Address of the database PC in your network</strong> type the address (for example <code>192.168.1.10</code>, never <code>localhost</code>).</li>
 <li>For a code that works only once, type the MySQL administrator's name (<code>root</code>) and password in <strong>MySQL administrator (recommended)</strong>. The password is used now and not saved. The code then opens a new account made for that one computer.</li>
 <li>Click <strong>Make the code</strong>. Click <strong>Copy the code</strong>, or click <strong>Save to a USB drive…</strong>. Tell the PIN to the person at the new computer, and do not send it together with the code. Both are good for <strong>15 minutes</strong>.</li>
@@ -1402,13 +1402,13 @@ Remove-Item Env:\SmePosServer__DataDirectory
 <li>Paste the code into <strong>Code</strong>, or click <strong>Choose file…</strong>. Type the <strong>PIN</strong>, and give the computer a name in <strong>This computer's name</strong>, such as <code>Counter 2</code>.</li>
 <li>Click <strong>Save and continue</strong>, then sign in with an account of the store.</li>
 </ol>
-<p><strong>Computers made by copying a disk</strong> have the same Machine ID, and SmePos lets only one of them run. Prepare such copies with Windows <code>sysprep /generalize</code>, or install Windows fresh.</p>
+<p><strong>Computers made by copying a disk</strong> have the same Machine ID, and My Store lets only one of them run. Prepare such copies with Windows <code>sysprep /generalize</code>, or install Windows fresh.</p>
 <h3 id="103-replace-a-broken-till">10.3 Replace a broken till</h3>
 <ol>
 <li>If the old one still starts, let it send its waiting sales, close its shift and do its Z-reading.</li>
-<li>On another computer, in SmePos - Admin, open <strong>Settings &gt; License and about</strong>. In <strong>Computers on this license</strong> click <strong>Remove</strong> next to the old computer and confirm. Its sales and numbers stay in your records. You cannot remove the computer you are using.</li>
+<li>On another computer, in My Store - Admin, open <strong>Settings &gt; License and about</strong>. In <strong>Computers on this license</strong> click <strong>Remove</strong> next to the old computer and confirm. Its sales and numbers stay in your records. You cannot remove the computer you are using.</li>
 <li><strong>Remove also ends that computer's access to the server at once</strong>, even if somebody still has it. Use it when a till is lost or stolen.</li>
-<li>Install SmePos on the new PC and join it (10.1). Give it the name of the old one if you like.</li>
+<li>Install My Store on the new PC and join it (10.1). Give it the name of the old one if you like.</li>
 </ol>
 <p>If you removed a computer by mistake, click <strong>Add again</strong> next to it (needs a free place).</p>
 <h2 id="11-move-an-existing-store-to-the-store-server">11. Move an existing store to the store server</h2>
@@ -1417,33 +1417,33 @@ Remove-Item Env:\SmePosServer__DataDirectory
 <li><strong>Back up.</strong> Close the shifts, let every till send its waiting sales, and click <strong>Back up now</strong> (section 13).</li>
 <li><strong>Install the store server</strong> on the database computer (section 8) and make the two accounts (section 7).</li>
 <li><strong>On the first computer</strong> (the one with the database), nothing changes. It may keep its direct connection for backup and restore.</li>
-<li><strong>On every other computer</strong>, as an administrator, in SmePos - Admin:
+<li><strong>On every other computer</strong>, as an administrator, in My Store - Admin:
 <ol>
 <li>Open <strong>Settings &gt; License and about</strong> and click <strong>Store server...</strong>.</li>
 <li>Type the <strong>Server address</strong> and the <strong>Certificate thumbprint</strong>. Click <strong>Test connection</strong>. It must say the server and its database answer.</li>
 <li>Type the administrator user name and password and click <strong>Join this server</strong>.</li>
 <li>Tick <strong>Use the store server only (remove this computer's database password)</strong>.</li>
-<li>Click <strong>Save</strong>. The server records who did it, and the database password is deleted from this computer. SmePos asks for the administrator's password again for this.</li>
-<li>Close SmePos and SmePos - Admin and open them again.</li>
+<li>Click <strong>Save</strong>. The server records who did it, and the database password is deleted from this computer. My Store asks for the administrator's password again for this.</li>
+<li>Close My Store and My Store - Admin and open them again.</li>
 </ol>
 </li>
 <li>Check the computer: sign in, sell one item, void it.</li>
 </ol>
-<p><img src="../../img/store-server.png" loading="lazy" alt="The Store server window in SmePos - Admin" /></p>
-<p>If you do not tick the box, the computer uses the server first and the database as its second way. That is a good first step, but the password is still on the computer. <strong>Use the store server only</strong> means: every read comes from the server, signing in goes through the server, and if the server cannot be reached SmePos says so instead of falling back.</p>
+<p><img src="../../img/store-server.png" loading="lazy" alt="The Store server window in My Store - Admin" /></p>
+<p>If you do not tick the box, the computer uses the server first and the database as its second way. That is a good first step, but the password is still on the computer. <strong>Use the store server only</strong> means: every read comes from the server, signing in goes through the server, and if the server cannot be reached My Store says so instead of falling back.</p>
 <p>When every computer is server-only, ask your installer to remove the old shared database account <code>smepos_app</code>, except on the computer you use for backups.</p>
 <p>What changes after the move:</p>
 <ul>
 <li><strong>Backup, restore and database upgrades are done on the server PC only.</strong> The other computers cannot do them. A computer that is server-only also loses its own automatic backup.</li>
 <li>The license belongs to the <strong>server PC</strong>. A till you replace does not need a new license (section 10.3).</li>
-<li>The head office link and the vendor link of the store are kept on the server. The pages in SmePos - Admin work through the server.</li>
+<li>The head office link and the vendor link of the store are kept on the server. The pages in My Store - Admin work through the server.</li>
 <li>Old safety backups on a moved computer (in <code>C:\ProgramData\SmePos\backups</code>) stay. They are locked, and the key was removed with the password. Delete them by hand if you want no copy of the data on that computer.</li>
 </ul>
 <h2 id="12-receipt-printer-drawer-and-scanner">12. Receipt printer, drawer and scanner</h2>
 <p><strong>Printer</strong></p>
 <ol>
 <li>Install the maker's driver and print a Windows test page.</li>
-<li>In SmePos open <strong>This PC</strong> and choose the printer.</li>
+<li>In My Store open <strong>This PC</strong> and choose the printer.</li>
 <li><strong>Printer type:</strong> keep <strong>Thermal (ESC/POS)</strong> for a receipt printer. Choose <strong>Standard printer or PDF</strong> for an office printer or for Microsoft Print to PDF.</li>
 <li>Width: <code>32</code> for 58 mm paper, <code>42</code> or <code>48</code> for 80 mm paper. If lines break in the wrong place, choose a smaller number. Click <strong>Save</strong>.</li>
 </ol>
@@ -1463,7 +1463,7 @@ Remove-Item Env:\SmePosServer__DataDirectory
 <tbody>
 <tr>
 <td><strong>The database</strong></td>
-<td>SmePos backup (13.2), a <code>.smebak</code> file</td>
+<td>My Store backup (13.2), a <code>.smebak</code> file</td>
 <td>All sales, stock, customers and users</td>
 </tr>
 <tr>
@@ -1480,26 +1480,26 @@ Remove-Item Env:\SmePosServer__DataDirectory
 </table>
 <p>A <code>.smebak</code> file holds the database only. It does not hold the server's keys: they are in the key bundle (13.4).</p>
 <h3 id="132-automatic-backup">13.2 Automatic backup</h3>
-<p><strong>With the store server (the normal way), the server makes the backup itself.</strong> It does not need SmePos - Admin to be open, and nobody has to be signed in anywhere. In SmePos - Admin, open <strong>Settings &gt; Backup</strong>: the page shows the <strong>server's</strong> backup.</p>
+<p><strong>With the store server (the normal way), the server makes the backup itself.</strong> It does not need My Store - Admin to be open, and nobody has to be signed in anywhere. In My Store - Admin, open <strong>Settings &gt; Backup</strong>: the page shows the <strong>server's</strong> backup.</p>
 <ol>
 <li>Turn on <strong>Back up automatically</strong>.</li>
 <li><strong>Backup folder:</strong> type a full folder path <strong>on the server PC</strong>, on <strong>another disk</strong>, a USB drive, or a network folder the server can reach (for example <code>E:\SmeBackups</code> or <code>\\nas\backups\smepos</code>). The folder is checked when you save. A backup on the same disk as the database is lost together with it if that disk breaks. The service account (<code>NT SERVICE\SmePosServer</code>) must be allowed to write there: give it <strong>Modify</strong> on the folder (right-click the folder, Properties, Security). A network folder works only in a domain, where you give the share's rights to the server PC's computer account (<code>DOMAIN\SERVERPC$</code>); in a workgroup use a drive of the server PC.</li>
 <li><strong>When:</strong> <strong>Every day at a set time</strong> (for example <code>21:30</code>, after closing) or <strong>Every few hours</strong>. If the server is off at that time, the backup is made soon after it starts. Default: every day at <code>02:00</code>.</li>
-<li><strong>Keep the newest:</strong> how many backups to keep (default <strong>14</strong>). Older ones are deleted only after a new one was made and checked, and only files made by SmePos are ever deleted.</li>
-<li><strong>Backup password:</strong> type it twice. <strong>Write it down and keep it in a safe place.</strong> Without it nobody can open the backup, also not the maker of SmePos. It is kept protected on the server and is never sent back to any computer.</li>
-<li>Click <strong>Save backup settings</strong>, then <strong>Back up now</strong>. The server starts at once and the page shows the progress; you may close SmePos - Admin, the backup goes on.</li>
+<li><strong>Keep the newest:</strong> how many backups to keep (default <strong>14</strong>). Older ones are deleted only after a new one was made and checked, and only files made by My Store are ever deleted.</li>
+<li><strong>Backup password:</strong> type it twice. <strong>Write it down and keep it in a safe place.</strong> Without it nobody can open the backup, also not the maker of My Store. It is kept protected on the server and is never sent back to any computer.</li>
+<li>Click <strong>Save backup settings</strong>, then <strong>Back up now</strong>. The server starts at once and the page shows the progress; you may close My Store - Admin, the backup goes on.</li>
 </ol>
 <p>You should see: the status line turns to success (&quot;checked after saving&quot;), and a file <code>SmePos-&lt;your store&gt;-&lt;date&gt;-&lt;time&gt;.smebak</code> appears in the folder and in the list <strong>Backups in the folder</strong>.</p>
 <p>What the server does for you:</p>
 <ul>
 <li><strong>It checks every backup after it is saved</strong>: it opens the file again, decrypts every part and counts every record. A file that fails is not kept as a good backup, and no older backup is deleted.</li>
 <li><strong>One at a time.</strong> Even if two server programs run on one database, only one makes the backup.</li>
-<li><strong>It warns you.</strong> If the folder is missing (a USB drive pulled out, a network folder that is gone) or there has been <strong>no good backup for 2 days</strong>, SmePos - Admin shows a warning to administrators and the Backup page says why. Look at <strong>Settings &gt; Backup</strong> once a week and check the date of the newest file.</li>
+<li><strong>It warns you.</strong> If the folder is missing (a USB drive pulled out, a network folder that is gone) or there has been <strong>no good backup for 2 days</strong>, My Store - Admin shows a warning to administrators and the Backup page says why. Look at <strong>Settings &gt; Backup</strong> once a week and check the date of the newest file.</li>
 <li><strong>It reads with its own read-only database account</strong> (<code>smepos_backup_ro</code>, section 7.3): the backup can read everything and change nothing.</li>
 <li>Every backup, failure and change of settings is written in the audit trail.</li>
 </ul>
 <p>A backup is <strong>restored on the server PC only</strong>, never from a till (13.6).</p>
-<p><strong>Without a store server</strong> (one PC with the database, or the first computer used directly), the backup runs inside SmePos - Admin on that PC as before: SmePos - Admin must be <strong>open</strong> at the backup time (it does not need anyone signed in). Put its shortcut in <code>shell:startup</code> and leave it open. Use <strong>Browse</strong> to pick the folder.</p>
+<p><strong>Without a store server</strong> (one PC with the database, or the first computer used directly), the backup runs inside My Store - Admin on that PC as before: My Store - Admin must be <strong>open</strong> at the backup time (it does not need anyone signed in). Put its shortcut in <code>shell:startup</code> and leave it open. Use <strong>Browse</strong> to pick the folder.</p>
 <p><img src="../../img/settings-backup.png" loading="lazy" alt="The Backup page" /></p>
 <h3 id="133-where-to-keep-copies">13.3 Where to keep copies</h3>
 <ul>
@@ -1522,7 +1522,7 @@ Remove-Item Env:\SmePosServer__DataDirectory
 <li>Also, if you can, keep an <strong>image backup of the whole server PC</strong> with a tool you trust, and test it.</li>
 </ul>
 <h3 id="135-a-second-backup-with-mysqls-own-tool-optional">13.5 A second backup with MySQL's own tool (optional)</h3>
-<p>The server's own backup (13.2) is the first choice. As a <strong>second copy</strong> that does not depend on SmePos at all, make a scheduled backup with the tool that comes with MySQL. (This account, <code>smepos_backup@localhost</code>, is not the server's <code>smepos_backup_ro</code>; keep the two apart.)</p>
+<p>The server's own backup (13.2) is the first choice. As a <strong>second copy</strong> that does not depend on My Store at all, make a scheduled backup with the tool that comes with MySQL. (This account, <code>smepos_backup@localhost</code>, is not the server's <code>smepos_backup_ro</code>; keep the two apart.)</p>
 <ol>
 <li>As root in the MySQL client, make a backup-only account (choose your password):</li>
 </ol>
@@ -1544,33 +1544,33 @@ GRANT SELECT, SHOW VIEW, TRIGGER, EVENT ON smepos.* TO 'smepos_backup'@'localhos
 <ol start="4">
 <li>In <strong>Task Scheduler</strong>, make a task that runs <code>powershell.exe -File C:\SmePosBackup\backup.ps1</code> every day, whether the user is signed in or not, under the same Windows account.</li>
 </ol>
-<p>A file made this way is <strong>not encrypted</strong> and SmePos cannot open it. Keep it on an encrypted drive (BitLocker To Go). To restore it, stop the store server, load it with <code>mysql</code> as root into an empty <code>smepos</code> database, then start the service (the service re-issues the grants). Try it once on a spare computer. Delete old files yourself.</p>
+<p>A file made this way is <strong>not encrypted</strong> and My Store cannot open it. Keep it on an encrypted drive (BitLocker To Go). To restore it, stop the store server, load it with <code>mysql</code> as root into an empty <code>smepos</code> database, then start the service (the service re-issues the grants). Try it once on a spare computer. Delete old files yourself.</p>
 <h3 id="136-restore-and-try-it-once-the-drill">13.6 Restore, and try it once (the drill)</h3>
 <p>A backup that was never tried is only a hope. Try a restore <strong>on a spare computer</strong>, never on the live server PC: a restore replaces <strong>all</strong> current data.</p>
 <p>On the spare computer:</p>
 <ol>
-<li>Install MySQL (section 4) and SmePos (section 5) as a new first computer. Use a different database name, for example <code>smepos_test</code>. The spare computer needs a place on a license: ask your seller for a short test license.</li>
+<li>Install MySQL (section 4) and My Store (section 5) as a new first computer. Use a different database name, for example <code>smepos_test</code>. The spare computer needs a place on a license: ask your seller for a short test license.</li>
 <li>Copy one <code>.smebak</code> file from your backup disk to it.</li>
-<li>In SmePos - Admin open <strong>Settings &gt; Backup</strong>. Click <strong>Choose a file…</strong> and pick the file (or select it in the list), then <strong>Restore selected…</strong>.</li>
+<li>In My Store - Admin open <strong>Settings &gt; Backup</strong>. Click <strong>Choose a file…</strong> and pick the file (or select it in the list), then <strong>Restore selected…</strong>.</li>
 <li>Type the <strong>Password of this backup</strong> (leave it empty if it was made with this PC's backup password) and click <strong>Check the backup</strong>. It checks the whole file.</li>
-<li>Type your administrator password and the word <code>RESTORE</code>, then click <strong>Restore now</strong>. SmePos makes a safety copy of the current data first and stops if that fails. All data is replaced in one step: if anything goes wrong, the old data stays.</li>
-<li>Click <strong>Restart SmePos</strong>.</li>
+<li>Type your administrator password and the word <code>RESTORE</code>, then click <strong>Restore now</strong>. My Store makes a safety copy of the current data first and stops if that fails. All data is replaced in one step: if anything goes wrong, the old data stays.</li>
+<li>Click <strong>Restart My Store</strong>.</li>
 </ol>
 <p>You should see: the sales, products and users of your store, with the date of the backup. Write the date and the time it took in your notes.</p>
 <p><strong>A real restore on the live store</strong> (the server PC, as an administrator):</p>
 <ol>
-<li>Let every till send its waiting sales (a restore replaces all data, and sales that were made offline and not yet sent are not in the backup), then close SmePos and SmePos - Admin on every computer.</li>
+<li>Let every till send its waiting sales (a restore replaces all data, and sales that were made offline and not yet sent are not in the backup), then close My Store and My Store - Admin on every computer.</li>
 <li>Open PowerShell as administrator, in the folder that has the scripts. Look first, then run:</li>
 </ol>
 <pre><code>.\restore-server.ps1 -BackupFile E:\SmeBackups\SmePos-&lt;your store&gt;-&lt;date&gt;-&lt;time&gt;.smebak -WhatIf
 .\restore-server.ps1 -BackupFile E:\SmeBackups\SmePos-&lt;your store&gt;-&lt;date&gt;-&lt;time&gt;.smebak
 </code></pre>
 <ol start="3">
-<li>It asks for the <strong>password of that backup file</strong> (typed hidden) and checks the whole file first: a wrong password, a damaged file or a file from a newer SmePos stops here and <strong>changes nothing</strong>. Then type the word <code>RESTORE</code>.</li>
+<li>It asks for the <strong>password of that backup file</strong> (typed hidden) and checks the whole file first: a wrong password, a damaged file or a file from a newer version of My Store stops here and <strong>changes nothing</strong>. Then type the word <code>RESTORE</code>.</li>
 <li>It stops the server service, makes a <strong>safety backup of the data as it is now</strong> (into the backup folder, named <code>...-prerestore.smebak</code>; if that fails nothing is changed), replaces all data in <strong>one step</strong> (if anything goes wrong the old data stays), writes the restore in the audit trail, and starts the service again.</li>
 <li>Open the programs again on every computer and sign in. The tills continue their invoice numbers after the numbers they remember.</li>
 </ol>
-<p>The command behind it is <code>SmePos.Server.exe --restore &lt;file&gt;</code> in the program folder. It refuses to run while the service runs unless you add <code>--force-stop</code> (the script does). The safety backup goes to the backup folder you set in SmePos - Admin, or to <code>C:\ProgramData\SmePos\server\backups</code> if none is set.</p>
+<p>The command behind it is <code>SmePos.Server.exe --restore &lt;file&gt;</code> in the program folder. It refuses to run while the service runs unless you add <code>--force-stop</code> (the script does). The safety backup goes to the backup folder you set in My Store - Admin, or to <code>C:\ProgramData\SmePos\server\backups</code> if none is set.</p>
 <p><strong>If the server PC itself is lost:</strong> see 13.7.</p>
 <h3 id="137-replace-the-server-pc-a-lost-broken-or-old-server">13.7 Replace the server PC (a lost, broken or old server)</h3>
 <p>You need: the <strong>latest <code>.smebak</code> backup</strong> and its password, the <strong>key recovery bundle</strong> and its password (13.4), the MySQL root password, and the store server package. Without the bundle the tills must join again (last step).</p>
@@ -1584,7 +1584,7 @@ GRANT SELECT, SHOW VIEW, TRIGGER, EVENT ON smepos.* TO 'smepos_backup'@'localhos
 </code></pre>
 <p>It stops the service, asks for the bundle password, checks the whole bundle (a wrong password or a changed file changes nothing), keeps a copy of the keys the new server made for itself in <code>C:\ProgramData\SmePos\server\key-backups</code>, puts the old keys in place with the same access rights as the installer gives (SYSTEM, Administrators and the service account only), writes the import in the audit trail, and starts the service again. <code>-Force</code> is needed because the install already made new keys.
 4. <strong>Point the tills at the new server.</strong> If it has the <strong>same address</strong>, nothing to do except the <strong>certificate thumbprint</strong>: the new PC has a new certificate, so on each till, <strong>Settings &gt; License and about &gt; Store server...</strong>, type the new thumbprint (the install script printed it). The tills do <strong>not</strong> join again: their credentials, their sign-ins and their audit chains carry on.
-5. <strong>Settings that are not in the bundle:</strong> in SmePos - Admin, <strong>Settings &gt; Backup</strong>: set the backup password again and turn the backup on. If the head office link or the seller link is used, check their pages (they come with the bundle, but check).
+5. <strong>Settings that are not in the bundle:</strong> in My Store - Admin, <strong>Settings &gt; Backup</strong>: set the backup password again and turn the backup on. If the head office link or the seller link is used, check their pages (they come with the bundle, but check).
 6. <strong>Check:</strong> sign in on a till, make a sale and void it, and open <strong>Audit</strong> and verify the chain of that till.
 7. <strong>Without a bundle:</strong> do steps 1, 2 and 4, then join every computer again (section 10.1). The old audit record stays in the database but cannot be fully checked.
 8. The license belongs to the <strong>server PC</strong> (section 10.3): ask your seller to move it to the new PC's machine ID if it is bound to a machine.</p>
@@ -1597,7 +1597,7 @@ GRANT SELECT, SHOW VIEW, TRIGGER, EVENT ON smepos.* TO 'smepos_backup'@'localhos
 <p>A replica is <strong>not a backup</strong>. A mistaken delete is copied to it within a second. Keep backing up the main database (section 13).</p>
 <p><strong>If it lags or dies:</strong> a replica that is more than <code>MaxLagSeconds</code> (default 5) behind, or does not answer within 2 seconds, is not used. The reads go to the main database at once, in the same request. Selling is not affected. After a till writes something, its own reads go to the main database for 10 seconds, so it always sees what it just did. The server checks the replica every 5 seconds and uses it again when it is healthy. The replica is never promoted to be the main database by itself. If the main database is lost, restore from a backup (section 13).</p>
 <h3 id="142-what-you-need">14.2 What you need</h3>
-<p>A second PC (own disk, same network, a fixed address such as <code>192.168.1.11</code>) with the same MySQL version (8.4) installed as in section 4. The main database PC is called the <strong>primary</strong> here, at <code>192.168.1.10</code>. SmePos has <strong>no setting that makes the replica or its accounts</strong>: you do the steps below by hand in MySQL. The only SmePos setting is the replica connection string (14.6).</p>
+<p>A second PC (own disk, same network, a fixed address such as <code>192.168.1.11</code>) with the same MySQL version (8.4) installed as in section 4. The main database PC is called the <strong>primary</strong> here, at <code>192.168.1.10</code>. My Store has <strong>no setting that makes the replica or its accounts</strong>: you do the steps below by hand in MySQL. The only My Store setting is the replica connection string (14.6).</p>
 <h3 id="143-set-up-the-primary">14.3 Set up the primary</h3>
 <ol>
 <li>In <code>my.ini</code> of the primary (section 4.3, step 4) <strong>change</strong> <code>bind-address</code> so the replica can reach it, and <strong>add</strong> the replication settings:</li>
@@ -1662,7 +1662,7 @@ SHOW REPLICA STATUS\G
 <h3 id="145-check-the-lag">14.5 Check the lag</h3>
 <ul>
 <li>In MySQL on the replica: <code>SHOW REPLICA STATUS\G</code>, the line <code>Seconds_Behind_Source</code>.</li>
-<li>In SmePos: the <code>/health</code> page (8.6) shows a <code>replica</code> block with <code>healthy</code> and <code>lagSeconds</code>.</li>
+<li>In My Store: the <code>/health</code> page (8.6) shows a <code>replica</code> block with <code>healthy</code> and <code>lagSeconds</code>.</li>
 </ul>
 <h3 id="146-tell-the-store-server">14.6 Tell the store server</h3>
 <p>Give the server the connection string of the replica. It holds a password, so give it as an environment variable of the service (only administrators can read it), not in the settings file. In PowerShell as administrator (this replaces any variables already set for this service; if you have others, list them all):</p>
@@ -1676,15 +1676,15 @@ Restart-Service SmePosServer
 <h3 id="151-windows-accounts">15.1 Windows accounts</h3>
 <ul>
 <li>Make <strong>two</strong> Windows accounts on the server PC: an <strong>administrator account</strong> that is used only for maintenance (install, update, restore), and a <strong>standard account</strong> for everything else. Give the administrator account a long password; keep it on paper in a safe.</li>
-<li>Sign in daily with the standard account. Run SmePos - Admin there. Do not use the administrator account to read e-mail or browse.</li>
+<li>Sign in daily with the standard account. Run My Store - Admin there. Do not use the administrator account to read e-mail or browse.</li>
 <li>Do not give a cashier a sign-in to the server PC. If the server PC is also a till, the cashier's Windows account must be a standard account, and you accept the limit described in section 6 (anybody who can use that PC can read the database password of <code>smepos_app</code>).</li>
 <li>Turn off the <strong>Guest</strong> account. Remove accounts of people who left.</li>
 </ul>
-<h3 id="152-lock-the-smepos-settings-folder">15.2 Lock the SmePos settings folder</h3>
-<p><code>C:\ProgramData\SmePos</code> holds the protected database password of <code>smepos_app</code> and is, by Windows default, readable by every user of the PC. On a server PC that nobody sells on, limit it to administrators, the system, and the one standard account that runs SmePos - Admin (change <code>smepos-daily</code> to your account name):</p>
+<h3 id="152-lock-the-my-store-settings-folder">15.2 Lock the My Store settings folder</h3>
+<p><code>C:\ProgramData\SmePos</code> holds the protected database password of <code>smepos_app</code> and is, by Windows default, readable by every user of the PC. On a server PC that nobody sells on, limit it to administrators, the system, and the one standard account that runs My Store - Admin (change <code>smepos-daily</code> to your account name):</p>
 <pre><code>icacls &quot;C:\ProgramData\SmePos&quot; /inheritance:r /grant:r &quot;SYSTEM:(OI)(CI)F&quot; &quot;BUILTIN\Administrators:(OI)(CI)F&quot; &quot;smepos-daily:(OI)(CI)M&quot;
 </code></pre>
-<p>The <code>server</code> folder inside has its own stricter lock and is not affected. After this, open SmePos - Admin once to check that it still starts.</p>
+<p>The <code>server</code> folder inside has its own stricter lock and is not affected. After this, open My Store - Admin once to check that it still starts.</p>
 <h3 id="153-encrypt-the-disk">15.3 Encrypt the disk</h3>
 <ul>
 <li>Turn on <strong>BitLocker</strong> for the system disk (Windows 11 Pro or higher; Settings &gt; Privacy and security &gt; Device encryption or BitLocker). Keep the recovery key on paper in a safe, <strong>not</strong> on the PC. A stolen server PC then gives the thief nothing.</li>
@@ -1740,7 +1740,7 @@ Restart-Service SmePosServer
 <h3 id="155-windows-update-antivirus-and-screen-lock">15.5 Windows Update, antivirus and screen lock</h3>
 <ul>
 <li>Keep <strong>Windows Update</strong> on. Set <strong>Active hours</strong> to the opening hours, so it does not restart in the middle of a day. Restart the PC once a month after closing, so that updates can finish.</li>
-<li>Use the built-in <strong>Microsoft Defender</strong> or your antivirus. Add an exclusion <strong>only if it blocks something</strong>: for SmePos, the folder <code>C:\SmePos</code> and <code>C:\Program Files\SmePos\Server</code>. A scan exclusion for the MySQL <code>Data</code> folder is only for speed, if you see slowness. Do not exclude the whole disk.</li>
+<li>Use the built-in <strong>Microsoft Defender</strong> or your antivirus. Add an exclusion <strong>only if it blocks something</strong>: for My Store, the folder <code>C:\SmePos</code> and <code>C:\Program Files\SmePos\Server</code>. A scan exclusion for the MySQL <code>Data</code> folder is only for speed, if you see slowness. Do not exclude the whole disk.</li>
 <li>Lock the screen when you walk away (<code>Windows + L</code>), and set <strong>Lock after</strong> 5 minutes of no use (Settings &gt; Accounts &gt; Sign-in options).</li>
 </ul>
 <h3 id="156-keep-the-server-pc-clean">15.6 Keep the server PC clean</h3>
@@ -1751,7 +1751,7 @@ Restart-Service SmePosServer
 </ul>
 <h3 id="157-passwords-and-where-to-keep-them">15.7 Passwords and where to keep them</h3>
 <ul>
-<li>Every secret is <strong>strong and different</strong>: the Windows administrator, the MySQL root, the backup password, each administrator of SmePos. A few words together make a good password.</li>
+<li>Every secret is <strong>strong and different</strong>: the Windows administrator, the MySQL root, the backup password, each administrator of My Store. A few words together make a good password.</li>
 <li>Keep them on paper in a safe, or in a password manager on the owner's own phone. Not on the server PC, not in a chat.</li>
 <li>The two database accounts of the store server are random and stored for you. You do not know them and do not need to.</li>
 </ul>
@@ -1765,7 +1765,7 @@ Restart-Service SmePosServer
 <h3 id="159-when-a-person-with-access-leaves">15.9 When a person with access leaves</h3>
 <p>Do these the same day. Tick them off:</p>
 <ul class="contains-task-list">
-<li class="task-list-item"><input disabled="disabled" type="checkbox" /> <strong>SmePos account:</strong> Users &gt; Edit &gt; untick <strong>Active (can sign in)</strong>. The next request of that person is refused.</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox" /> <strong>My Store account:</strong> Users &gt; Edit &gt; untick <strong>Active (can sign in)</strong>. The next request of that person is refused.</li>
 <li class="task-list-item"><input disabled="disabled" type="checkbox" /> <strong>Their PIN:</strong> deactivating is enough; if the account stays (a reused account), set a new password. Setting a new password clears the PIN.</li>
 <li class="task-list-item"><input disabled="disabled" type="checkbox" /> <strong>Shared secrets they knew:</strong> change the backup password (<strong>Settings &gt; Backup</strong>, type a new one; old backups keep the old password, so write down which is which), the Windows administrator password, and the MySQL root password (7.5).</li>
 <li class="task-list-item"><input disabled="disabled" type="checkbox" /> <strong>The two database accounts:</strong> if they could use a command line on the server PC, run <code>.\install-server.ps1 -Reprovision</code> (7.5) to make new random passwords.</li>
@@ -1775,8 +1775,8 @@ Restart-Service SmePosServer
 <li class="task-list-item"><input disabled="disabled" type="checkbox" /> <strong>Head office:</strong> if they had a head office account, the Owner deactivates it (section 18).</li>
 </ul>
 <h2 id="16-updates">16. Updates</h2>
-<p><strong>The programs.</strong> SmePos and SmePos - Admin each look for a new version every six hours. An administrator sees a message and clicks <strong>Update now</strong> in each program (also <strong>Settings &gt; Updates</strong>). The program checks the signature of the file and goes back to the old version by itself when the new one does not start. In <strong>Settings &gt; Updates</strong> you can tick <strong>Install updates automatically when SmePos starts</strong>; it is off until an administrator turns it on. Both programs go in <strong>one folder</strong>, and each updates only itself, so update both.</p>
-<p><strong>From version 1.x to 2.</strong> Version 2 is two programs, <code>SmePos.exe</code> (selling) and <code>SmePos.Admin.exe</code> (the office pages that were in SmePos before). A computer that comes from 1.x has only <code>SmePos.exe</code>. SmePos fetches <code>SmePos.Admin.exe</code> by itself a short time after it starts (it needs the internet once; the file is checked before it is used), or when someone clicks <strong>Open SmePos - Admin</strong>. The first person with office rights who signs in sees a notice, once, that the office pages moved to SmePos - Admin. If SmePos is in a folder that cannot be changed (such as <code>C:\Program Files</code>), it cannot add the file: move SmePos to <code>C:\SmePos</code>, or copy <code>SmePos.Admin.exe</code> next to <code>SmePos.exe</code> by hand.</p>
+<p><strong>The programs.</strong> My Store and My Store - Admin each look for a new version every six hours. An administrator sees a message and clicks <strong>Update now</strong> in each program (also <strong>Settings &gt; Updates</strong>). The program checks the signature of the file and goes back to the old version by itself when the new one does not start. In <strong>Settings &gt; Updates</strong> you can tick <strong>Install updates automatically when My Store starts</strong>; it is off until an administrator turns it on. Both programs go in <strong>one folder</strong>, and each updates only itself, so update both.</p>
+<p><strong>From version 1.x to 2.</strong> Version 2 is two programs, <code>SmePos.exe</code> (selling) and <code>SmePos.Admin.exe</code> (the office pages that were in My Store before). A computer that comes from 1.x has only <code>SmePos.exe</code>. My Store fetches <code>SmePos.Admin.exe</code> by itself a short time after it starts (it needs the internet once; the file is checked before it is used), or when someone clicks <strong>Open My Store - Admin</strong>. The first person with office rights who signs in sees a notice, once, that the office pages moved to My Store - Admin. If My Store is in a folder that cannot be changed (such as <code>C:\Program Files</code>), it cannot add the file: move My Store to <code>C:\SmePos</code>, or copy <code>SmePos.Admin.exe</code> next to <code>SmePos.exe</code> by hand.</p>
 <p><strong>Update every computer on the same day.</strong> Once the store's database is on version 2, a computer with a version older than the store needs shows &quot;This computer must be updated&quot; and cannot sell. A computer still on 1.x has no such check and is not stopped by itself, but it does not know the new way stock and rights are kept, so what it writes may not be read back by version 2. Do not leave one behind: update all of them on the same day.</p>
 <p>Without internet: download <code>SmePos.exe</code> and <code>SmePos.Admin.exe</code> on another computer, exit both programs, and replace the files in <code>C:\SmePos</code>.</p>
 <p><strong>The store server.</strong> It is <strong>not</strong> updated by the programs. Your installer updates it with the new package. In this order:</p>
@@ -1851,9 +1851,9 @@ Restart-Service SmePosServer
 <p>The Transactions page, the Dashboard and the stock lists show the ordinary tables only. With 10 years that only affects records older than that.</p>
 <p>If your database gets big before then, the cure is a bigger disk and a bigger <code>innodb_buffer_pool_size</code> (4.4), not deleting.</p>
 <h2 id="18-head-office-server-enterprise">18. Head office server (Enterprise)</h2>
-<p>For the IT person of a chain. A head office is needed only when the stores have an <strong>Enterprise</strong> license and the owner wants to see all branches together in <strong>SmePos - Enterprise</strong>. Stores never need it to sell.</p>
+<p>For the IT person of a chain. A head office is needed only when the stores have an <strong>Enterprise</strong> license and the owner wants to see all branches together in <strong>My Store - Enterprise</strong>. Stores never need it to sell.</p>
 <p><strong>How it works:</strong> every branch sends its totals (daily sales, profit and loss, the state of its license, the health of its computers) to the head office over HTTPS. The branch starts every connection. The head office never connects into a store, so a store needs no open port. No single sale lines, customers or passwords go up. If the head office is down, the stores are not affected. They send again later.</p>
-<p>If you do not want to run a server yourself, your SmePos seller can also host the head office for your chain; they then give you its address and you can skip sections 18.1 and 18.2.</p>
+<p>If you do not want to run a server yourself, your My Store seller can also host the head office for your chain; they then give you its address and you can skip sections 18.1 and 18.2.</p>
 <h3 id="181-what-you-need">18.1 What you need</h3>
 <ul>
 <li>A Windows server that the stores can reach on the internet: a small cloud server or a PC at the head office. It runs the head office program from your seller, as a Windows service.</li>
@@ -1877,35 +1877,35 @@ Restart-Service SmePosServer
 <li><strong>The port.</strong> The default is <strong>443</strong>; the stores connect to <code>https://&lt;name&gt;</code> with no port number. Another port: <code>-Port</code>. The firewall rule is made for all network profiles (the stores come from the internet); narrow it with <code>-FirewallProfile</code> if the head office is only used inside your network.</li>
 <li><strong>Check it by hand any time:</strong> in the program folder, <code>.\SmePos.HeadOffice.exe --check</code> says OK, WARN or FAIL for the settings, the database logins and the certificate. It prints no password.</li>
 <li><strong>The one-time setup token.</strong> The first time the head office starts with no account, it makes a <strong>setup token</strong> (good for <strong>24 hours</strong>, works once). A Windows service has no screen, so the token is written to <code>C:\ProgramData\SmePos\headoffice\setup-token.txt</code>, which <strong>only Administrators can read</strong>, and never to a log. The script tells you where it is. Show it with <code>Get-Content C:\ProgramData\SmePos\headoffice\setup-token.txt</code> (or run the script with <code>-ShowSetupToken</code>). The file is deleted by itself at the next start once the first Owner exists.</li>
-<li>On any PC, open <strong>SmePos - Enterprise</strong> and choose <strong>First time? Set up this head office</strong>. Type the address and the token, and make the first <strong>Owner</strong> account (see the User Guide, section 38). Passwords need at least 12 characters.</li>
+<li>On any PC, open <strong>My Store - Enterprise</strong> and choose <strong>First time? Set up this head office</strong>. Type the address and the token, and make the first <strong>Owner</strong> account (see the User Guide, section 38). Passwords need at least 12 characters.</li>
 <li><strong>A new token later</strong> (the token ran out, or you lost the only Owner password): in PowerShell as administrator, in the program folder, run <code>.\SmePos.HeadOffice.exe issue-setup-token</code>. It shows a new token on that screen (and replaces the old one). Add <code>--file</code> to write it to <code>setup-token.txt</code> instead. Use it to make another Owner.</li>
 </ol>
-<p>You should see: the script ends with &quot;Head office answers: version ..., database reachable: True&quot;, the sign-in screen of SmePos - Enterprise accepts the Owner you made, and the Overview page opens (empty until a branch connects).</p>
+<p>You should see: the script ends with &quot;Head office answers: version ..., database reachable: True&quot;, the sign-in screen of My Store - Enterprise accepts the Owner you made, and the Overview page opens (empty until a branch connects).</p>
 <p><strong>Update:</strong> <code>.\update-headoffice.ps1 -SourceDir C:\Temp\SmePos.HeadOffice.new</code> (look first with <code>-WhatIf</code>). It stops the service, backs up the program folder, copies the new files, runs the check, starts the service and asks <code>/health</code>; if the new version does not come up it puts the old one back by itself. It keeps the settings, the certificate and the logins. Back up the database first (18.4). <strong>Remove:</strong> <code>.\uninstall-headoffice.ps1</code> (it keeps the data folder, the certificate and the database).</p>
 <h3 id="183-connect-the-branches">18.3 Connect the branches</h3>
 <ol>
-<li>In SmePos - Enterprise, the Owner opens <strong>Add a branch</strong>, types a branch code and name, and clicks <strong>Make a code</strong>. The code is shown once. It works once and is good for 48 hours unless you choose another time (1 hour to 14 days).</li>
+<li>In My Store - Enterprise, the Owner opens <strong>Add a branch</strong>, types a branch code and name, and clicks <strong>Make a code</strong>. The code is shown once. It works once and is good for 48 hours unless you choose another time (1 hour to 14 days).</li>
 <li>Give the branch administrator the head office address and the code.</li>
-<li>At the branch, in SmePos - Admin, open <strong>Settings &gt; Head office (Enterprise)</strong>. This tab shows only when the license is Enterprise. Type the <strong>Head office address</strong> and the <strong>One-time code</strong>, and click <strong>Connect</strong>. The code is not saved.</li>
+<li>At the branch, in My Store - Admin, open <strong>Settings &gt; Head office (Enterprise)</strong>. This tab shows only when the license is Enterprise. Type the <strong>Head office address</strong> and the <strong>One-time code</strong>, and click <strong>Connect</strong>. The code is not saved.</li>
 </ol>
-<p><strong>What each store does:</strong> after it is connected, it sends its totals by itself. A store with the store server connects and sends from the server PC (the page in SmePos - Admin works through the server). A store without it sends from its programs. <strong>Disconnect</strong> stops it. Stores sell even when the head office is down.</p>
+<p><strong>What each store does:</strong> after it is connected, it sends its totals by itself. A store with the store server connects and sends from the server PC (the page in My Store - Admin works through the server). A store without it sends from its programs. <strong>Disconnect</strong> stops it. Stores sell even when the head office is down.</p>
 <h3 id="184-other-things-to-set">18.4 Other things to set</h3>
 <ul>
 <li><strong>Accounts:</strong> a wrong password 5 times in a row waits 1 minute, then longer, up to 1 hour. Sessions end by themselves and the app signs in again quietly.</li>
-<li><strong>License alerts:</strong> the Licenses page of SmePos - Enterprise shows the alerts. SmePos does not send e-mail alerts: look at that page now and then.</li>
-<li><strong>License reissue:</strong> an Owner can ask for a new license for a branch from SmePos - Enterprise. For the request to reach your seller by itself, your seller gives you two extra settings for the head office. If you do not set them, the Owner asks your seller another way.</li>
+<li><strong>License alerts:</strong> the Licenses page of My Store - Enterprise shows the alerts. My Store does not send e-mail alerts: look at that page now and then.</li>
+<li><strong>License reissue:</strong> an Owner can ask for a new license for a branch from My Store - Enterprise. For the request to reach your seller by itself, your seller gives you two extra settings for the head office. If you do not set them, the Owner asks your seller another way.</li>
 <li><strong>Backup:</strong> the head office holds copies of reports, but its accounts and branch keys live in its database. Back up its MySQL database every day (use the method in 13.5 with its own backup-only account and the database <code>smepos_headoffice</code>, or the name you gave it).</li>
 <li><strong>Secure it:</strong> the service already runs as its own narrow account; keep the firewall to the one port, and use Windows Update and BitLocker, as in section 15.</li>
 </ul>
 <h2 id="19-the-connection-to-your-seller">19. The connection to your seller</h2>
-<p>The store is connected to your seller's service when you ask for your license online in setup (step 7 of the first setup) or connect later. Renewals and license changes then arrive by themselves. What is sent: the Installation ID, the Machine ID, the business name and the SmePos version when you connect; then, from time to time, the version, the license number and the number of computers. No sales or customers. What comes back is the license.</p>
+<p>The store is connected to your seller's service when you ask for your license online in setup (step 7 of the first setup) or connect later. Renewals and license changes then arrive by themselves. What is sent: the Installation ID, the Machine ID, the business name and the My Store version when you connect; then, from time to time, the version, the license number and the number of computers. No sales or customers. What comes back is the license.</p>
 <ul>
-<li>To see it: SmePos - Admin, <strong>Settings &gt; License and about</strong>, <strong>Connection to your seller</strong>. It works the same with a store server (the server keeps the connection).</li>
+<li>To see it: My Store - Admin, <strong>Settings &gt; License and about</strong>, <strong>Connection to your seller</strong>. It works the same with a store server (the server keeps the connection).</li>
 <li>A store whose license came as a file: click <strong>Get code</strong>, read the code and the confirmation number to your seller, then click <strong>Check now</strong> when they say it is done. Or, if your seller gave you a code, type it and click <strong>Connect with this code</strong>.</li>
 <li>If the page says your seller's service no longer recognises this PC, click <strong>Get code</strong> again.</li>
 <li><strong>Disconnect...</strong> ends the connection and stops everything that was sent. <strong>Get my updates through my seller</strong> (when connected) lets your seller roll updates out slowly or withdraw a bad one; the public release site is still the fallback.</li>
 <li>The PC that is connected needs the internet (HTTPS out). With a store server, activate the license during the first setup on the <strong>server PC</strong>.</li>
-<li><strong>Problem reports are opt-in.</strong> In <strong>Settings &gt; Problem reports</strong>, the box <strong>Send problem reports to my seller (off by default)</strong> is off. When you tick it, SmePos sends the error messages it writes itself, the type of each error and where in the program it happened. Passwords and keys are hidden first. No customer details, no sales and no products are ever sent. Switch it off at any time.</li>
+<li><strong>Problem reports are opt-in.</strong> In <strong>Settings &gt; Problem reports</strong>, the box <strong>Send problem reports to my seller (off by default)</strong> is off. When you tick it, My Store sends the error messages it writes itself, the type of each error and where in the program it happened. Passwords and keys are hidden first. No customer details, no sales and no products are ever sent. Switch it off at any time.</li>
 </ul>
 <h2 id="20-files-and-folders">20. Files and folders</h2>
 <table>
@@ -1953,7 +1953,7 @@ Restart-Service SmePosServer
 <td><code>C:\ProgramData\SmePos\backups</code></td>
 </tr>
 <tr>
-<td>SmePos backups</td>
+<td>My Store backups</td>
 <td>The folder you chose in Settings &gt; Backup (<code>.smebak</code> files)</td>
 </tr>
 <tr>
@@ -1970,9 +1970,9 @@ Restart-Service SmePosServer
 <p><strong>The server PC is replaced (with the store server):</strong> follow section 13.7 (Replace the server PC). With the key recovery bundle the tills do not need to join again; without it they do. Either way the new certificate has a new thumbprint to give to the tills.</p>
 <p><strong>The database computer is replaced (without the store server):</strong></p>
 <ol>
-<li>Close SmePos everywhere and click <strong>Back up now</strong> on one computer.</li>
-<li>Install MySQL and SmePos on the new computer. SmePos asks for a license because the new database is still empty: send both codes to your seller and ask for a <strong>short license for a move</strong>.</li>
-<li>Restore the backup in <strong>Settings &gt; Backup</strong>, then restart SmePos. Your own license comes back with it.</li>
+<li>Close My Store everywhere and click <strong>Back up now</strong> on one computer.</li>
+<li>Install MySQL and My Store on the new computer. My Store asks for a license because the new database is still empty: send both codes to your seller and ask for a <strong>short license for a move</strong>.</li>
+<li>Restore the backup in <strong>Settings &gt; Backup</strong>, then restart My Store. Your own license comes back with it.</li>
 <li>Give it the same IP address as the old one, and connect every till again with a join code.</li>
 </ol>
 <h2 id="22-solve-problems">22. Solve problems</h2>
@@ -2021,7 +2021,7 @@ Restart-Service SmePosServer
 <td>Is the server PC on? Is the service running (<code>Get-Service SmePosServer</code>)? Is port 5443 open for the Private network? On the till: <code>Test-NetConnection 192.168.1.10 -Port 5443</code></td>
 </tr>
 <tr>
-<td>A browser or SmePos says the certificate is wrong</td>
+<td>A browser or My Store says the certificate is wrong</td>
 <td>The thumbprint on the computer must be the one the server has now (8.4). If the certificate was renewed, type the new one</td>
 </tr>
 <tr>
@@ -2042,7 +2042,7 @@ Restart-Service SmePosServer
 </tr>
 <tr>
 <td>&quot;This computer must be updated&quot;</td>
-<td>Update SmePos on that computer (section 16). The server was updated first</td>
+<td>Update My Store on that computer (section 16). The server was updated first</td>
 </tr>
 <tr>
 <td>&quot;Set up the server first&quot;</td>
@@ -2062,14 +2062,14 @@ Restart-Service SmePosServer
 </tr>
 <tr>
 <td>&quot;No pages for this account&quot;</td>
-<td>Sign in to SmePos - Admin with another account, or ask an administrator to give your role the rights you need</td>
+<td>Sign in to My Store - Admin with another account, or ask an administrator to give your role the rights you need</td>
 </tr>
 <tr>
-<td><strong>Open SmePos - Admin</strong> says it is not installed</td>
+<td><strong>Open My Store - Admin</strong> says it is not installed</td>
 <td><code>SmePos.Admin.exe</code> is not in the same folder as <code>SmePos.exe</code></td>
 </tr>
 <tr>
-<td>SmePos shows <strong>Offline</strong></td>
+<td>My Store shows <strong>Offline</strong></td>
 <td>The till cannot reach the server or the database. Selling goes on and the sales are sent when it is back. Check the server PC, the service and the cable</td>
 </tr>
 <tr>
@@ -2078,7 +2078,7 @@ Restart-Service SmePosServer
 </tr>
 <tr>
 <td>The automatic backup did not run</td>
-<td>SmePos - Admin must be open on that PC at the backup time (13.2). Look at <strong>Settings &gt; Backup</strong>, the status line and the date of the newest file</td>
+<td>My Store - Admin must be open on that PC at the backup time (13.2). Look at <strong>Settings &gt; Backup</strong>, the status line and the date of the newest file</td>
 </tr>
 <tr>
 <td>Nothing prints</td>
@@ -2093,12 +2093,12 @@ Restart-Service SmePosServer
 <td>Set the right date and time zone in Windows, with <strong>Set time automatically</strong> on</td>
 </tr>
 <tr>
-<td>An antivirus removes SmePos</td>
+<td>An antivirus removes My Store</td>
 <td>Put <code>SmePos.exe</code> from the official page in its list of allowed programs</td>
 </tr>
 </tbody>
 </table>
-<p>For help, send the newest report from <strong>Settings &gt; Problem reports</strong> to your SmePos seller. Never send the backup password, the root password or PINs.</p>
+<p>For help, send the newest report from <strong>Settings &gt; Problem reports</strong> to your My Store seller. Never send the backup password, the root password or PINs.</p>
 <h2 id="23-go-live-checklist">23. Go-live checklist</h2>
 <p><strong>Server and database</strong></p>
 <ul class="contains-task-list">
@@ -2117,7 +2117,7 @@ Restart-Service SmePosServer
 <li class="task-list-item"><input disabled="disabled" type="checkbox" /> Every till can sign in and has its own name</li>
 <li class="task-list-item"><input disabled="disabled" type="checkbox" /> Business name, address, TIN and VAT are right on a test invoice</li>
 <li class="task-list-item"><input disabled="disabled" type="checkbox" /> <strong>Preview receipt</strong> and <strong>Print test receipt</strong> look right, the receipt is cut, and the drawer opens</li>
-<li class="task-list-item"><input disabled="disabled" type="checkbox" /> Both programs are in the same folder, and <strong>Open SmePos - Admin</strong> works</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox" /> Both programs are in the same folder, and <strong>Open My Store - Admin</strong> works</li>
 <li class="task-list-item"><input disabled="disabled" type="checkbox" /> The scanner finds a product</li>
 <li class="task-list-item"><input disabled="disabled" type="checkbox" /> Every cashier has an own account; nobody uses the administrator account to sell</li>
 <li class="task-list-item"><input disabled="disabled" type="checkbox" /> The roles show only what each person needs. Supervisors have set their PIN</li>
@@ -2126,34 +2126,34 @@ Restart-Service SmePosServer
 <p><strong>Backup</strong></p>
 <ul class="contains-task-list">
 <li class="task-list-item"><input disabled="disabled" type="checkbox" /> A backup was made to another disk and opened once in a restore drill on a spare computer (13.6)</li>
-<li class="task-list-item"><input disabled="disabled" type="checkbox" /> SmePos - Admin is open on the server PC, and the newest backup is from last night</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox" /> My Store - Admin is open on the server PC, and the newest backup is from last night</li>
 <li class="task-list-item"><input disabled="disabled" type="checkbox" /> The server's data folder is copied, and the image backup of the server PC is made</li>
 <li class="task-list-item"><input disabled="disabled" type="checkbox" /> The backup password is on paper in a safe, in a different place from the disk</li>
 </ul>
 <p><strong>Last</strong></p>
 <ul class="contains-task-list">
 <li class="task-list-item"><input disabled="disabled" type="checkbox" /> Test sales are voided before the first real day</li>
-<li class="task-list-item"><input disabled="disabled" type="checkbox" /> You asked your RDO what the BIR needs before you use SmePos for official invoices</li>
+<li class="task-list-item"><input disabled="disabled" type="checkbox" /> You asked your RDO what the BIR needs before you use My Store for official invoices</li>
 </ul>
 <h2 id="24-join-codes-protected-folders-and-database-account-hosts">24. Join codes, protected folders and database account hosts</h2>
 <h3 id="241-the-join-code-a-new-computer-joins-the-store-server">24.1 The join code (a new computer joins the store server)</h3>
 <p>A computer can join the store server only with a <strong>join code</strong>. It stops a stranger on your network from trying the administrator's password from a laptop. The code has 8 letters and digits, works once, and ends after 15 minutes.</p>
 <ul>
 <li><strong>The first computer of a new store:</strong> the server shows the code in its log when it starts (look for &quot;JOIN CODE for the first computer&quot;), or on the server PC run <code>SmePos.Server.exe --join-token</code>.</li>
-<li><strong>Any later computer:</strong> in SmePos - Admin on a computer that has already joined, open <strong>Settings &gt; License and about</strong>, and click <strong>Make a join code…</strong>. In the window that opens click <strong>Make the code</strong>. The code is shown once, with the time it is good until and a <strong>Copy</strong> button. Click <strong>Make another</strong> if you need a second one. Close the window and the code is gone. Or, on the server PC, run <code>SmePos.Server.exe --join-token</code>. Only an administrator can make a code, and each one is written to the audit trail.</li>
+<li><strong>Any later computer:</strong> in My Store - Admin on a computer that has already joined, open <strong>Settings &gt; License and about</strong>, and click <strong>Make a join code…</strong>. In the window that opens click <strong>Make the code</strong>. The code is shown once, with the time it is good until and a <strong>Copy</strong> button. Click <strong>Make another</strong> if you need a second one. Close the window and the code is gone. Or, on the server PC, run <code>SmePos.Server.exe --join-token</code>. Only an administrator can make a code, and each one is written to the audit trail.</li>
 <li><strong>The installer</strong> prints the first code at its end (section 8.3).</li>
 <li>On the new computer, choose <strong>Another computer (store server)</strong> and type the code in <strong>Join code</strong>, next to the computer's name, with the administrator's name and password. A wrong password does not use the code up; a code that was used or has ended needs a new one.</li>
 </ul>
 <h3 id="242-the-folder-that-holds-this-computers-secrets">24.2 The folder that holds this computer's secrets</h3>
-<p>SmePos keeps this computer's secret key, its saved sign-ins and its offline sales in <code>C:\ProgramData\SmePos</code> (or the folder you set in <code>SMEPOS_DATA_DIR</code>). At every start SmePos makes sure that only the system, the administrators and the Windows account that runs SmePos can open that folder. If you sell under several Windows accounts on one PC, list the others, separated by <code>;</code>, in the machine setting <code>SMEPOS_DATA_ACCOUNTS</code> (for example <code>shop\ana;shop\ben</code>) before the first start. If SmePos cannot lock the folder (it was made by an administrator and you are not one), it says so in its log: ask an administrator to start SmePos once.</p>
-<p>Secrets are protected with a key that belongs to this installation. A store that uses one Windows account for SmePos on each PC can make them readable by that account only: set the machine setting <code>SMEPOS_DPAPI_SCOPE=CurrentUser</code> before the first start. The trade-off: nobody else (and no service under another account) can open them, so the same folder cannot be shared by several Windows accounts. The default (this computer) works with several accounts and relies on the folder lock. Neither protects a stolen PC whose disk is not encrypted: turn on BitLocker (section 15.3).</p>
+<p>My Store keeps this computer's secret key, its saved sign-ins and its offline sales in <code>C:\ProgramData\SmePos</code> (or the folder you set in <code>SMEPOS_DATA_DIR</code>). At every start My Store makes sure that only the system, the administrators and the Windows account that runs My Store can open that folder. If you sell under several Windows accounts on one PC, list the others, separated by <code>;</code>, in the machine setting <code>SMEPOS_DATA_ACCOUNTS</code> (for example <code>shop\ana;shop\ben</code>) before the first start. If My Store cannot lock the folder (it was made by an administrator and you are not one), it says so in its log: ask an administrator to start My Store once.</p>
+<p>Secrets are protected with a key that belongs to this installation. A store that uses one Windows account for My Store on each PC can make them readable by that account only: set the machine setting <code>SMEPOS_DPAPI_SCOPE=CurrentUser</code> before the first start. The trade-off: nobody else (and no service under another account) can open them, so the same folder cannot be shared by several Windows accounts. The default (this computer) works with several accounts and relies on the folder lock. Neither protects a stolen PC whose disk is not encrypted: turn on BitLocker (section 15.3).</p>
 <p>After an update the old protected values are moved to the new form at the first start by themselves. Nothing is lost; a copy of each changed file named <code>...pre-v2.bak</code> stays only if something could not be read back.</p>
 <h3 id="243-database-account-hosts-and-names">24.3 Database account hosts and names</h3>
 <p><code>SmePos.Server.exe --provision-accounts</code> now makes the accounts for <strong>this PC only</strong> when MySQL is on the server PC. If MySQL is on another PC, add the address the server connects from: <code>--host 192.168.1.10</code>. Without <code>--host</code> for a MySQL on another PC the accounts stay open to any address and the tool warns you. Other options: <code>--app-user</code>, <code>--migration-user</code>, <code>--backup-user</code> (names), <code>--force</code>.</p>
 <p>A second store (another database) on the same MySQL gets account names made from its database name, so the first store's passwords are never changed. If an account name is already used for another database, the tool refuses; choose other names or add <code>--force</code> if you really mean to take it over.</p>
 <p>To check MySQL's own certificate, not only encrypt: set the environment variable <code>SmePosServer__MySqlCaFile</code> to the certificate authority file of your MySQL before <code>--provision-accounts</code>; the stored connections then use <code>VerifyCA</code>.</p>
 <h3 id="244-the-security-tab-limits-you-can-set">24.4 The Security tab: limits you can set</h3>
-<p>In SmePos - Admin open <strong>Settings &gt; Security</strong>. Only an administrator sees it, the server checks that right on every save, and each change is written to the audit trail with the old and the new values. The tab has two cards, <strong>Security</strong> and <strong>When the server is down</strong>, and every field has a line that explains it. A number outside its range is refused with a message that says what is allowed. Click <strong>Save</strong> to keep your changes. <strong>Use the standard values</strong> puts the usual numbers back.</p>
+<p>In My Store - Admin open <strong>Settings &gt; Security</strong>. Only an administrator sees it, the server checks that right on every save, and each change is written to the audit trail with the old and the new values. The tab has two cards, <strong>Security</strong> and <strong>When the server is down</strong>, and every field has a line that explains it. A number outside its range is refused with a message that says what is allowed. Click <strong>Save</strong> to keep your changes. <strong>Use the standard values</strong> puts the usual numbers back.</p>
 <table>
 <thead>
 <tr>
@@ -2202,17 +2202,17 @@ Restart-Service SmePosServer
 </tr>
 </tbody>
 </table>
-<p>The two numbers about signing in without the server are kept inside each till's protected file, so a till cannot raise them itself; a till gets a changed value the next time it reaches the server. SmePos does not claim any government compliance by these limits: they are a control for you.</p>
+<p>The two numbers about signing in without the server are kept inside each till's protected file, so a till cannot raise them itself; a till gets a changed value the next time it reaches the server. My Store does not claim any government compliance by these limits: they are a control for you.</p>
 <h3 id="245-after-a-restore-the-restore-record">24.5 After a restore: the restore record</h3>
-<p>Whenever a backup is restored, the server writes a <strong>restore record</strong> that cannot be removed quietly: a line in the audit trail, a small protected file in the server's data folder (a count and the time), and the count and time in what the server reports to head office and to your seller (the number and the time only, never any data). The <strong>Audit</strong> page of SmePos - Admin shows a restore in bold red.</p>
-<p>At every start, and then every few minutes, the server compares the database with the protected file. If the database looks older than the file says (for example a database copy was put back without SmePos knowing), the server writes a warning to the audit trail, tells the administrators on the Backup page, and keeps running. If you have looked into it and the database is right (for example you moved to a new server PC on purpose), run this on the server PC as an administrator and the warning goes away:</p>
+<p>Whenever a backup is restored, the server writes a <strong>restore record</strong> that cannot be removed quietly: a line in the audit trail, a small protected file in the server's data folder (a count and the time), and the count and time in what the server reports to head office and to your seller (the number and the time only, never any data). The <strong>Audit</strong> page of My Store - Admin shows a restore in bold red.</p>
+<p>At every start, and then every few minutes, the server compares the database with the protected file. If the database looks older than the file says (for example a database copy was put back without My Store knowing), the server writes a warning to the audit trail, tells the administrators on the Backup page, and keeps running. If you have looked into it and the database is right (for example you moved to a new server PC on purpose), run this on the server PC as an administrator and the warning goes away:</p>
 <pre><code>.\SmePos.Server.exe --accept-restore-state
 </code></pre>
 <p>The command is written to the audit trail with your Windows user name.</p>
-<h3 id="246-if-you-already-have-smepos-installed-an-update-from-an-earlier-version">24.6 If you already have SmePos installed (an update from an earlier version)</h3>
+<h3 id="246-if-you-already-have-my-store-installed-an-update-from-an-earlier-version">24.6 If you already have My Store installed (an update from an earlier version)</h3>
 <ul>
 <li><strong>Joining a store server now needs the certificate thumbprint.</strong> When a computer joins, the thumbprint (section 8.4) is required for any address that is not this PC. A computer that has already joined is not affected. Have the thumbprint ready for the next computer.</li>
-<li><strong>A new computer needs a join code</strong> (section 24.1). Make one in SmePos - Admin or with <code>--join-token</code>.</li>
+<li><strong>A new computer needs a join code</strong> (section 24.1). Make one in My Store - Admin or with <code>--join-token</code>.</li>
 <li><strong>Look at the new Security tab</strong> (section 24.4) and set the numbers for your store. Nothing changes until you do: the standard values apply.</li>
 <li><strong>The server's data folder is locked</strong> to the system, the administrators and the service account at every start (section 8.1). If you copied files into it by hand with another account, ask an administrator to start the server once.</li>
 <li><strong>A signed-in session now ends after 10 hours at most</strong> (it was 12).</li>
@@ -2224,7 +2224,7 @@ Restart-Service SmePosServer
   </main>
 </div>
 <footer class="foot">
-  <a class="brand" href="../../index.html">SmePos</a>
+  <a class="brand" href="../../index.html">My Store</a>
   <p class="links"><a href="../../docs/guide/index.html">User Guide</a><a href="../../docs/setup/index.html">Installation</a><a href="https://github.com/nrldcm/sme-pos/releases/latest">Download</a><a href="../../index.html#contact">Contact us</a></p>
   <p>&copy; 2026 Norell Mantilla (NRLDCM&trade;). All rights reserved.</p>
   <p class="dev">Developed by: Norell Mantilla</p>

@@ -1,10 +1,10 @@
-# SmePos
+# My Store
 
 A point of sale for small shops, restaurants and pharmacies in the Philippines. It sells fast, keeps selling when the connection is lost, prints invoices, tracks stock and utang, and helps prepare the reports your accountant and the BIR ask for.
 
 **[Website](https://nrldcm.github.io/sme-pos/)** · **[User Guide](https://nrldcm.github.io/sme-pos/docs/guide/)** · **[Installation and Setup](https://nrldcm.github.io/sme-pos/docs/setup/)** · **[Download for Windows](https://github.com/nrldcm/sme-pos/releases/latest)**
 
-![The Sell screen of SmePos](img/web-sell.png)
+![The Sell screen of My Store](img/web-sell.png)
 
 ## Contact us
 

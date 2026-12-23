@@ -25,13 +25,13 @@
       var what = t === 'order' ? 'Order: ' + val('plan') + ', ' + pcs() : t === 'license' ? 'License: ' + val('want') : t === 'problem' ? 'Problem: ' + val('bad') + ' (' + val('where') + ')' : 'Question: ' + val('about');
       return what + (who ? ' - ' + who : '');
     }
-    var names = { store: 'Store', name: 'Name', phone: 'Phone', place: 'City or town', kind: 'Kind of store', want: 'Request', plan: 'Plan', pcs: 'Computers', install: 'Installation ID', machine: 'Machine ID', bad: 'How bad', where: 'Where', version: 'SmePos version', about: 'About' };
+    var names = { store: 'Store', name: 'Name', phone: 'Phone', place: 'City or town', kind: 'Kind of store', want: 'Request', plan: 'Plan', pcs: 'Computers', install: 'Installation ID', machine: 'Machine ID', bad: 'How bad', where: 'Where', version: 'My Store version', about: 'About' };
     function body() {
-      var t = type(), first = { order: 'I want to get SmePos for my store.', license: 'I need help with my license.', problem: 'I have a problem with SmePos.', question: 'I have a question about SmePos.' }[t], lines = [];
+      var t = type(), first = { order: 'I want to get My Store for my store.', license: 'I need help with my license.', problem: 'I have a problem with My Store.', question: 'I have a question about My Store.' }[t], lines = [];
       form.querySelectorAll('.fields label').forEach(function (l) {
         var box = l.querySelector('input,select'); if (box && !l.hidden && box.value.trim()) lines.push(names[box.name] + ': ' + box.value.trim());
       });
-      return 'Hello SmePos,\n\n' + first + '\n\n' + lines.join('\n') + (val('message') ? '\n\n' + (t === 'problem' ? 'What happened:\n' : t === 'question' ? '' : 'Note:\n') + val('message') : '') + '\n\nThank you' + (val('name') ? ',\n' + val('name') : '.');
+      return 'Hello My Store,\n\n' + first + '\n\n' + lines.join('\n') + (val('message') ? '\n\n' + (t === 'problem' ? 'What happened:\n' : t === 'question' ? '' : 'Note:\n') + val('message') : '') + '\n\nThank you' + (val('name') ? ',\n' + val('name') : '.');
     }
     function show() {
       var t = type();
@@ -54,7 +54,7 @@
       return empty.length > 0;
     }
     form.addEventListener('input', show);
-    // "Copy both" in SmePos gives two lines: put each ID in its own box.
+    // "Copy both" in My Store gives two lines: put each ID in its own box.
     form.addEventListener('paste', function (e) {
       var m = /Installation ID:\s*(\S+)[\s\S]*Machine ID:\s*(\S+)/i.exec(e.clipboardData.getData('text'));
       if (!m || (e.target !== f.install && e.target !== f.machine)) return;
